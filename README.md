@@ -13,6 +13,7 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 | `main.tex` | Documento principal: título, autores, resumen, puntos destacados y orden de los apartados |
 | `main_anonimo.tex` | Versión anónima para la revisión doble ciego; usa el mismo contenido que `main.tex` |
 | `S2_metodos_y_codigo.tex` | Material suplementario S2 (ver [`suplementario/`](suplementario/README.md)) |
+| `cas-sc.cls`, `cas-common.sty` | Plantilla Elsevier CAS v2.3, copiada aquí para que Overleaf compile con la misma versión que en local |
 | `estilo-redar.sty` | Ajustes sobre la plantilla Elsevier CAS (`cas-sc`): castellano, Roboto, citas en superíndice, interlineado 1,5, números de línea |
 | `secciones/` | Un archivo por apartado (`introduccion`, `metodos`, `resultados`, `discusion`, `declaraciones`) y el resumen |
 | `flotantes/` | Tabla 1 y figuras 1-4 con sus pies |
@@ -24,7 +25,7 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 
 ## Compilar
 
-En Overleaf: compilador **pdfLaTeX** (el de por defecto) y documento principal `main.tex`. En local: `latexmk -pdf main.tex`. La clase `cas-sc` y el estilo `vancouver` vienen en TeX Live (y en Overleaf).
+En Overleaf: compilador **pdfLaTeX** (el de por defecto) y documento principal `main.tex`. En local: `latexmk -pdf main.tex`. La clase `cas-sc` va en el repositorio (v2.3); el estilo `vancouver` viene en TeX Live (y en Overleaf).
 
 - **Citas:** `\cite{clave}` justo detrás del signo de puntuación o del autor (`Wang et al.\cite{wang2023} obtienen`). Salen en superíndice, ordenadas y agrupadas (18-20).
 - **Versión anónima:** compilar `main_anonimo.tex` (en Overleaf, *Menu → Main document*). Oculta autores, filiaciones, centro, código del CEIm y las declaraciones que identifican (van en la primera página). Para una frase que cambie entre versiones: `\anonimizar{texto normal}{texto anónimo}`.
