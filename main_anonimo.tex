@@ -1,5 +1,46 @@
-%% Versión anónima del original para la revisión doble ciego de REDAR.
-%% Usa el mismo contenido que main.tex: no se edita nada aquí.
-%% En Overleaf: Menu > Main document > main_anonimo.tex (y volver a main.tex para la versión con autores).
+%% Original para Rev Esp Anestesiol Reanim (REDAR): VERSIÓN ANÓNIMA para la revisión doble ciego.
+%% Archivo independiente: aquí no hay autores, filiaciones, correo ni contribuciones.
+%% Comparte con main.tex el título, el resumen, el texto, las figuras y la bibliografía.
+%% En el texto, \anonimizar{texto normal}{texto anónimo} elige la frase de cada versión,
+%% y las declaraciones que identifican (ética, financiación, autorías...) no se imprimen.
+%%
+%% En Overleaf: Menu > Main document > main_anonimo.tex y Recompile.
+%% Para volver a la versión con autores: Main document > main.tex.
 \def\versionanonima{}
-\input{main}
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[numbers,super,sort&compress]{natbib}
+\usepackage{estilo-redar}
+\hypersetup{pdfauthor={},pdfsubject={},pdfkeywords={}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shortauthors{}
+
+\input{secciones/titulo}
+
+%% Sin \author, \affiliation, \ead, \cormark ni \credit.
+
+%% --- Resumen, puntos destacados y palabras clave ------------------------------
+\input{secciones/resumen}
+\input{secciones/destacados}
+
+\maketitle
+\cuerpodeltexto
+
+%% --- Texto ---------------------------------------------------------------------
+\input{secciones/introduccion}
+\input{secciones/metodos}
+\input{secciones/resultados}
+\input{secciones/discusion}
+
+%% --- Declaraciones (solo las que no identifican) ---------------------------------
+\input{secciones/declaraciones}
+
+\nolinenumbers
+\bibliography{bibliografia}
+
+\end{document}

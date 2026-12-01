@@ -2,10 +2,9 @@
 %% Plantilla: Elsevier CAS (cas-sc, una columna), adaptada en estilo-redar.sty.
 %% Compilar con pdfLaTeX + BibTeX (lo que usa Overleaf por defecto).
 
-%% Versión anónima (revisión doble ciego): compilar main_anonimo.tex, que usa este
-%% mismo archivo. Oculta autores, filiaciones, centro y declaraciones que identifican.
-%% En el texto, \anonimizar{texto normal}{texto anónimo} elige la frase de cada versión.
-\ifdefined\versionanonima \PassOptionsToClass{doubleblind}{cas-sc} \fi
+%% Versión anónima (revisión doble ciego): main_anonimo.tex, archivo aparte sin autores
+%% que comparte con este el título, el resumen, el texto, las figuras y la bibliografía.
+%% Lo que cambie en un archivo de secciones/ o flotantes/ cambia en las dos versiones.
 \documentclass[a4paper,fleqn]{cas-sc}
 
 \usepackage[numbers,super,sort&compress]{natbib}
@@ -16,12 +15,9 @@
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
 
-\shorttitle{Aprendizaje automático y ecografía en la laringoscopia difícil}
-\shortauthors{\anonimizar{R. Casans-Francés et~al.}{}}
+\shortauthors{R. Casans-Francés et~al.}
 
-\title[mode=title]{Aprendizaje automático y ecografía para predecir la laringoscopia difícil: reanálisis con validación cruzada anidada de un modelo publicado}
-
-\nonumnote{\textit{Machine learning and ultrasound to predict difficult laryngoscopy: a nested cross-validation reanalysis of a published model}}
+\input{secciones/titulo}
 
 %% --- Autores -----------------------------------------------------------------
 \author[1,4,6]{Rubén Casans-Francés}
@@ -53,8 +49,6 @@
 
 \cortext[1]{Autor para correspondencia.}
 
-\ifanonimo \hypersetup{pdfauthor={}} \fi
-
 %% --- Resumen, puntos destacados y palabras clave ------------------------------
 \input{secciones/resumen}
 
@@ -63,13 +57,7 @@
 % \includegraphics[width=\textwidth]{figuras/Resumen_grafico.pdf}
 % \end{graphicalabstract}
 
-\begin{highlights}[Puntos destacados]
-\item Ningún método de aprendizaje automático mejoró el modelo publicado (AUC-ROC 0,75).
-\item Una regresión logística con 4 variables discriminó igual y estuvo mejor calibrada.
-\item Con el umbral elegido sin optimismo, la sensibilidad fue de 0,66 y no de 0,84.
-\item La ecografía cervical no añadió información a la exploración física.
-\item La curva de aprendizaje se aplanó en 0,77: el límite está en los predictores.
-\end{highlights}
+\input{secciones/destacados}
 
 \maketitle
 \cuerpodeltexto
