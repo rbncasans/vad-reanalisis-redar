@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Si utilizas este código o estos resultados, cita el artículo y este repositorio."
+title: "Aprendizaje automático y ecografía para predecir la laringoscopia difícil: reanálisis con validación cruzada anidada de un modelo publicado (código y manuscrito)"
+type: software
+authors:
+  - family-names: "Casans-Francés"
+    given-names: "Rubén"
+    orcid: "https://orcid.org/0000-0002-0620-9871"
+    affiliation: "Hospital Universitario Infanta Elena; Universidad Francisco de Vitoria; IIS-FJD"
+  - family-names: "Madrid-Vázquez"
+    given-names: "Lucas"
+    affiliation: "Hospital Universitario Fundación Jiménez Díaz"
+  - family-names: "Gómez-Ríos"
+    given-names: "Manuel Ángel"
+    orcid: "https://orcid.org/0000-0002-0183-1098"
+    affiliation: "Complejo Hospitalario Universitario de A Coruña"
+  - family-names: "Muñoz-Alameda"
+    given-names: "Luis Enrique"
+    orcid: "https://orcid.org/0000-0002-2986-289X"
+    affiliation: "Hospital Universitario Fundación Jiménez Díaz; Universidad Autónoma de Madrid; IIS-FJD"
+repository-code: "https://github.com/rbncasans/vad-reanalisis-redar"
+keywords:
+  - "vía aérea difícil"
+  - "laringoscopia"
+  - "ecografía"
+  - "aprendizaje automático"
+  - "validación cruzada anidada"
+  - "calibración"
+license: MIT
+references:
+  - type: article
+    title: "Modelos de aprendizaje automático basados en ecografía y exploración física para la evaluación de la vía aérea"
+    authors:
+      - family-names: "Madrid-Vázquez"
+        given-names: "L."
+      - family-names: "Casans-Francés"
+        given-names: "R."
+      - family-names: "Gómez-Ríos"
+        given-names: "M. A."
+      - family-names: "Cabrera-Sucre"
+        given-names: "M. L."
+      - family-names: "Granacher"
+        given-names: "P. P."
+      - family-names: "Muñoz-Alameda"
+        given-names: "L. E."
+    journal: "Revista Española de Anestesiología y Reanimación"
+    year: 2024
+    volume: 71
+    start: 563
+    end: 569
+    doi: "10.1016/j.redar.2023.12.002"

@@ -1,0 +1,56 @@
+%% Material y métodos
+%% Generado desde el Doc del original (1-dic-2026). Desde aquí se edita en LaTeX.
+
+\section{Material y métodos}
+
+\subsection{Diseño del estudio y participantes}
+
+Se trata de un análisis secundario de la cohorte prospectiva publicada por nuestro grupo,\cite{madrid2024} en la que se incluyeron, de forma no consecutiva, 400 pacientes adultos (ASA I-III) sometidos a cirugía electiva con intubación orotraqueal mediante laringoscopia directa desde junio de 2019 hasta noviembre de 2021 en el Hospital Universitario Fundación Jiménez Díaz, Madrid, España. El estudio original fue aprobado por el Comité de Ética de la Investigación del hospital (código PIC142-19\_FJD) y registrado a posteriori (2021) en ClinicalTrials.gov (NCT04816435). Todos los pacientes firmaron el consentimiento informado y se siguieron los principios de la Declaración de Helsinki. Para este reanálisis se utilizó únicamente la base de datos anonimizada ya publicada, sin incorporar pacientes ni variables nuevas. El manuscrito sigue la declaración TRIPOD+AI.\cite{collins2024}
+
+\subsection{Variable de resultado y predictores}
+
+La variable de resultado fue la laringoscopia difícil, definida como un grado $\geq$ III de acuerdo con la clasificación de Cormack-Lehane, es decir, la no visualización de los cartílagos aritenoides. Se utilizaron los 11 predictores preoperatorios de la base de datos, todos sin datos ausentes: 1) características del paciente: edad, sexo, índice de masa corporal (IMC) y síndrome de apnea obstructiva del sueño (SAOS); 2) predictores clínicos: Mallampati (1-4), DTM > 6 cm, circunferencia cervical y test de la mordida (I-III), y 3) parámetros ecográficos: distancias A, B y C, descritas en el estudio original.\cite{madrid2024} Se excluyeron las variables ecográficas derivadas (media de B y C, suma A + B + C y área), ya que son combinaciones de las anteriores y solo añaden colinealidad. Así mismo, se corrigió un error de codificación en la DTM (2 registros con un espacio final).
+
+\subsection{Modelo de referencia}
+
+El modelo de referencia fue el random forest «clásico» publicado, con edad, Mallampati, DTM y test de la mordida.\cite{breiman2001} Se reprodujo primero con el código y la semilla originales y, después, con las particiones comunes a todos los modelos (véase el apartado Validación). En el estudio original, la sensibilidad y la especificidad se obtuvieron con el índice de Youden\cite{youden1950} calculado sobre las mismas predicciones que se evaluaban, por lo que aquí solo se informan así para los modelos originales, como estimaciones optimistas.
+
+\subsection{Modelos comparados}
+
+Se plantearon los siguientes modelos, todos con los mismos pacientes y particiones:
+
+\begin{itemize}
+  \item \textbf{Random forest clásico reimplementado:} el modelo de referencia, con el número de variables por división (mtry) elegido de forma anidada. Permite medir cuánto del rendimiento publicado depende de haber elegido dicho parámetro con los datos de evaluación.
+  \item \textbf{Regresión logística con las 4 variables clásicas,} sin penalizar. Es el comparador más sencillo y responde a si el random forest aporta algo frente a la estadística clásica con la misma información.
+  \item \textbf{Regresión logística penalizada (elastic-net) con los 11 predictores}.\cite{zou2005} La penalización encoge los coeficientes para evitar el sobreajuste, permitiendo utilizar todas las variables, incluidas las ecográficas, con pocos eventos. Se probó también una versión con splines cúbicos en las 6 variables continuas, que admite relaciones no lineales (por ejemplo, que el riesgo solo aumente a partir de cierta edad).
+  \item \textbf{Random forest y gradient boosting con los 11 predictores},\cite{breiman2001,friedman2001} con configuraciones conservadoras adecuadas a 50 eventos.
+  \item \textbf{Modelo «ordinal auxiliar»,} con 4 y con 11 predictores. Se entrena con el grado de Cormack-Lehane completo (I a IV) y, después, se recalibra para dar, como los demás, la probabilidad de grado $\geq$ III. Aprovecha que un grado II está más cerca de la dificultad que un grado I: 164 pacientes presentaron un grado $\geq$ II, frente a 50 con grado $\geq$ III.
+  \item \textbf{Procedimiento automático (AUTO):} dentro de cada partición de entrenamiento, elegía el mejor algoritmo de los anteriores (salvo los ordinales) y sus parámetros. Estima lo que obtiene en la práctica quien prueba varios métodos y se queda con el mejor, pero sin el optimismo de elegir viendo los resultados.
+\end{itemize}
+
+El modelo ordinal auxiliar se añadió después de diseñar AUTO, por lo que no forma parte de sus opciones. Con unos 4,5 eventos por predictor candidato, se dio prioridad a los modelos penalizados,\cite{riley2020} y no se aplicó remuestreo de clases, ya que deteriora la calibración. Las variables continuas se estandarizaron con los parámetros de cada partición de entrenamiento. Los parámetros explorados y elegidos de cada modelo pueden consultarse en el material suplementario S2.
+
+\subsection{Validación}
+
+Se mantuvo el esquema del estudio original, es decir, una validación cruzada estratificada de 4 particiones repetida 100 veces. Las 400 particiones se generaron una sola vez y fueron comunes a todos los modelos, de forma que las comparaciones fueron pareadas.
+
+A diferencia del estudio original, la validación fue anidada.\cite{varma2006} En cada partición, los 300 pacientes de entrenamiento se dividieron a su vez en una validación cruzada interna de 5 particiones repetida 2 veces, con la que se eligieron los parámetros de cada modelo, el algoritmo de AUTO y el punto de corte (índice de Youden\cite{youden1950} sobre las predicciones internas). Después, se reajustó el modelo con los 300 pacientes y se predijeron los 100 restantes. Así, cada paciente se evaluó 100 veces con modelos en cuyo ajuste, elección de parámetros y elección de umbral no había participado.
+
+\subsection{Análisis estadístico}
+
+La discriminación se midió con el AUC-ROC de la probabilidad promediada por paciente en las 100 repeticiones, como en el estudio original, con IC 95\% de DeLong,\cite{delong1988} y se representó mediante curvas ROC (fig.~\ref{fig:roc}). Se calculó además el AUC-ROC de cada repetición para describir su variabilidad. Cada modelo se comparó con el de referencia mediante el test de DeLong pareado y un bootstrap de pacientes con 2.000 réplicas para la diferencia de AUC-ROC ($\Delta$AUC; fig.~\ref{fig:resultados}). Las curvas ROC se acompañaron de bandas de confianza puntuales al 95\%, obtenidas por bootstrap estratificado.
+
+\input{flotantes/figura1}
+\input{flotantes/figura2}
+
+La sensibilidad, la especificidad y los valores predictivos positivo (VPP) y negativo (VPN) se calcularon con el umbral anidado, como media de las 100 repeticiones. Para comparar los modelos en el mismo punto de la curva, se calculó también la especificidad a una sensibilidad fija de 0,84 (la publicada) y de 0,90.
+
+La calibración se evaluó mediante la pendiente de calibración (ideal 1; < 1 indica predicciones demasiado extremas, y > 1, demasiado moderadas), la calibración en conjunto (ideal 0; > 0 indica que el modelo infraestima el riesgo global) y el índice de Brier, calculados en cada repetición, así como con gráficos por quintiles de probabilidad.\cite{vancalster2019}
+
+Así mismo, se construyó una curva de aprendizaje, entrenando con el 25-100\% de los pacientes disponibles en 50 repeticiones, para distinguir si el límite del rendimiento estaba en el tamaño muestral o en la información de los predictores.
+
+El análisis fue exploratorio. Se consideraron significativos valores de p < 0,05 bilaterales, sin ajuste por multiplicidad, y los resultados se interpretan sobre todo por sus intervalos de confianza. Se utilizaron Python 3.13 (Python Software Foundation) con scikit-learn v1.9.1\cite{pedregosa2011} y R v4.3.3 (The R Foundation for Statistical Computing, Viena, Austria) con caret v6.0-94 y randomForest v4.7-1.1. El código, las particiones y los datos se aportan como material suplementario S1.
+
+\subsection{Comparación con la literatura}
+
+Para situar los resultados, se recogieron los AUC-ROC publicados por estudios que predicen la laringoscopia o la intubación difícil con ecografía de la vía aérea, aprendizaje automático o ambos, identificados en una búsqueda no sistemática en PubMed, Scite y OpenAlex (noviembre de 2026). De cada estudio se registraron el diseño, el tamaño muestral, los eventos, la definición del resultado, las medidas ecográficas, el modelo y el método de estimación del AUC-ROC (tabla S6 del material suplementario S2).

@@ -1,0 +1,17 @@
+{
+  "title": "Aprendizaje automático y ecografía para predecir la laringoscopia difícil: código del reanálisis con validación cruzada anidada",
+  "upload_type": "software",
+  "description": "<p>Código en Python y R que reproduce el reanálisis con validación cruzada anidada del modelo de predicción de laringoscopia difícil (Cormack-Lehane ≥ III) publicado por Madrid-Vázquez et al. (Rev Esp Anestesiol Reanim. 2024;71:563-9), el material suplementario S2 y las figuras del artículo. La base de datos de pacientes no está en este depósito: se publica aparte con acceso restringido.</p>",
+  "creators": [
+    {"name": "Casans-Francés, Rubén", "orcid": "0000-0002-0620-9871", "affiliation": "Hospital Universitario Infanta Elena; Universidad Francisco de Vitoria; IIS-FJD"},
+    {"name": "Madrid-Vázquez, Lucas", "affiliation": "Hospital Universitario Fundación Jiménez Díaz"},
+    {"name": "Gómez-Ríos, Manuel Ángel", "orcid": "0000-0002-0183-1098", "affiliation": "Complejo Hospitalario Universitario de A Coruña"},
+    {"name": "Muñoz-Alameda, Luis Enrique", "orcid": "0000-0002-2986-289X", "affiliation": "Hospital Universitario Fundación Jiménez Díaz; Universidad Autónoma de Madrid; IIS-FJD"}
+  ],
+  "keywords": ["vía aérea difícil", "laringoscopia", "ecografía", "aprendizaje automático", "validación cruzada anidada", "calibración"],
+  "license": "MIT",
+  "language": "spa",
+  "related_identifiers": [
+    {"identifier": "10.1016/j.redar.2023.12.002", "relation": "references", "scheme": "doi"}
+  ]
+}

@@ -1,0 +1,7 @@
+% Figura 3. El pie es el de figuras_articulo/Figura3_pie.txt.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/Figura3_calibracion.pdf}
+\caption[Calibración de los modelos]{Calibración de todos los modelos. Cada punto es un quintil de la probabilidad promediada por paciente en las 100 repeticiones de validación cruzada de 4 particiones (80 pacientes por quintil): en el eje horizontal, la probabilidad predicha media del quintil; en el vertical, la proporción observada de Cormack-Lehane $\geq$ III, con su intervalo de confianza al 95\% exacto de Clopper-Pearson. La línea discontinua gris es la calibración perfecta y la línea punteada azul, el random forest clásico publicado (referencia, último panel). La pendiente de calibración (ideal 1; < 1, predicciones demasiado extremas; > 1, demasiado moderadas) y la calibración en conjunto («En conjunto»; ideal 0; > 0, el modelo infraestima el riesgo global) son la media de las 100 repeticiones, calculadas sobre las probabilidades de cada repetición; por eso no tienen por qué coincidir con la forma de la curva por quintiles, que usa la probabilidad promediada y por tanto más suavizada. Modelo clásico: edad, Mallampati, distancia tiromentoniana > 6 cm y test de la mordida.}
+\label{fig:calibracion}
+\end{figure}

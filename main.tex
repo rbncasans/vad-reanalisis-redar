@@ -1,0 +1,86 @@
+%% Original para Rev Esp Anestesiol Reanim (REDAR)
+%% Plantilla: Elsevier CAS (cas-sc, una columna), adaptada en estilo-redar.sty.
+%% Compilar con pdfLaTeX + BibTeX (lo que usa Overleaf por defecto).
+
+%% Para la versión anonimizada (revisión doble ciego), añadir «doubleblind»
+%% a las opciones de la clase. Oculta autores, filiaciones y contribuciones,
+%% pero no las menciones al centro o al grupo en el texto: esas hay que quitarlas a mano.
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[numbers,super,sort&compress]{natbib}
+\usepackage{estilo-redar}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Aprendizaje automático y ecografía en la laringoscopia difícil}
+\shortauthors{R. Casans-Francés et~al.}
+
+\title[mode=title]{Aprendizaje automático y ecografía para predecir la laringoscopia difícil: reanálisis con validación cruzada anidada de un modelo publicado}
+
+\nonumnote{\textit{Machine learning and ultrasound to predict difficult laryngoscopy: a nested cross-validation reanalysis of a published model}}
+
+%% --- Autores -----------------------------------------------------------------
+\author[1,4,6]{Rubén Casans-Francés}
+\cormark[1]
+\ead{ruben.casans.co@quironsalud.es}
+\credit{Concepción y diseño del reanálisis, análisis estadístico, interpretación de los datos y redacción del manuscrito}
+
+\author[2]{Lucas Madrid-Vázquez}
+\credit{Adquisición de los datos del estudio original, interpretación de los datos y revisión crítica del manuscrito}
+
+\author[3]{Manuel Ángel Gómez-Ríos}
+\credit{Interpretación de los datos y revisión crítica del manuscrito}
+
+\author[2,5,6]{Luis Enrique Muñoz-Alameda}
+\credit{Supervisión del estudio, interpretación de los datos y revisión crítica del manuscrito}
+
+\affiliation[1]{organization={Servicio de Anestesiología y Reanimación, Hospital Universitario Infanta Elena},
+    addressline={Avda. de los Reyes Católicos 21}, postcode={28342}, city={Valdemoro, Madrid}, country={España}}
+\affiliation[2]{organization={Servicio de Anestesiología y Reanimación, Hospital Universitario Fundación Jiménez Díaz},
+    addressline={Avda. de los Reyes Católicos 2}, postcode={28040}, city={Madrid}, country={España}}
+\affiliation[3]{organization={Servicio de Anestesiología y Reanimación, Complejo Hospitalario Universitario de A Coruña},
+    addressline={As Xubias 84}, postcode={15006}, city={A Coruña}, country={España}}
+\affiliation[4]{organization={Facultad de Medicina, Universidad Francisco de Vitoria},
+    addressline={Ctra. Pozuelo-Majadahonda km 1,800}, postcode={28223}, city={Pozuelo de Alarcón, Madrid}, country={España}}
+\affiliation[5]{organization={Facultad de Medicina, Universidad Autónoma de Madrid},
+    addressline={C/ Arzobispo Morcillo 4}, postcode={28029}, city={Madrid}, country={España}}
+\affiliation[6]{organization={Instituto de Investigación Sanitaria Fundación Jiménez Díaz (IIS-FJD)},
+    addressline={Avda. de los Reyes Católicos 2}, postcode={28040}, city={Madrid}, country={España}}
+
+\cortext[1]{Autor para correspondencia.}
+
+%% --- Resumen, puntos destacados y palabras clave ------------------------------
+\input{secciones/resumen}
+
+%% Resumen gráfico (opcional en REDAR, va en archivo aparte): quitar los % para verlo aquí.
+% \begin{graphicalabstract}[Resumen gráfico]
+% \includegraphics[width=\textwidth]{figuras/Resumen_grafico.pdf}
+% \end{graphicalabstract}
+
+\begin{highlights}[Puntos destacados]
+\item Ningún método de aprendizaje automático mejoró el modelo publicado (AUC-ROC 0,75).
+\item Una regresión logística con 4 variables discriminó igual y estuvo mejor calibrada.
+\item Con el umbral elegido sin optimismo, la sensibilidad fue de 0,66 y no de 0,84.
+\item La ecografía cervical no añadió información a la exploración física.
+\item La curva de aprendizaje se aplanó en 0,77: el límite está en los predictores.
+\end{highlights}
+
+\maketitle
+\cuerpodeltexto
+
+%% --- Texto (3.800 palabras como máximo, de la Introducción a la Conclusión) ----
+\input{secciones/introduccion}
+\input{secciones/metodos}
+\input{secciones/resultados}
+\input{secciones/discusion}
+
+%% --- Declaraciones -------------------------------------------------------------
+\input{secciones/declaraciones}
+
+\nolinenumbers
+\bibliography{bibliografia}
+
+\end{document}

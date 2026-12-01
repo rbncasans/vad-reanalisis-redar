@@ -1,3 +1,44 @@
 # Reanálisis del modelo de vía aérea difícil (REDAR)
 
-Manuscrito en LaTeX y código del reanálisis. El contenido llega por PR.
+Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecografía para predecir la laringoscopia difícil: reanálisis con validación cruzada anidada de un modelo publicado»*, para la Revista Española de Anestesiología y Reanimación.
+
+**Datos:** la base de pacientes no está en este repositorio. Va en el material suplementario S1 del artículo y en Zenodo con acceso restringido (DOI: **[pendiente]**). Diccionario de datos: [`analisis/datos/DICCIONARIO_DE_DATOS.md`](analisis/datos/DICCIONARIO_DE_DATOS.md).
+
+**Código en Zenodo:** DOI **[pendiente]** (se genera al publicar una *release* con la integración GitHub-Zenodo; los metadatos están en `.zenodo.json` y `CITATION.cff`).
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `main.tex` | Documento principal: título, autores, resumen, puntos destacados y orden de los apartados |
+| `estilo-redar.sty` | Ajustes sobre la plantilla Elsevier CAS (`cas-sc`): castellano, Roboto, citas en superíndice, interlineado 1,5, números de línea |
+| `secciones/` | Un archivo por apartado (`introduccion`, `metodos`, `resultados`, `discusion`, `declaraciones`) y el resumen |
+| `flotantes/` | Tabla 1 y figuras 1-4 con sus pies |
+| `figuras/` | Figuras en PDF vectorial (los TIFF y EPS para el envío están en la carpeta del proyecto) y resumen gráfico |
+| `bibliografia.bib` | Las 30 referencias, con clave `autoraño` (p. ej., `\cite{madrid2024}`) |
+| `analisis/` | Código del reanálisis, del apéndice S2, de las figuras y del resumen gráfico, y resultados agregados |
+| `CITATION.cff`, `.zenodo.json` | Cómo citar el repositorio; metadatos para Zenodo |
+
+## Compilar
+
+En Overleaf: compilador **pdfLaTeX** (el de por defecto) y documento principal `main.tex`. En local: `latexmk -pdf main.tex`. La clase `cas-sc` y el estilo `vancouver` vienen en TeX Live (y en Overleaf).
+
+- **Citas:** `\cite{clave}` justo detrás del signo de puntuación o del autor (`Wang et al.\cite{wang2023} obtienen`). Salen en superíndice, ordenadas y agrupadas (18-20).
+- **Versión anonimizada:** añadir `doubleblind` a las opciones de `\documentclass`. Oculta autores y filiaciones, pero las menciones al centro o al grupo en el texto hay que quitarlas a mano.
+- **Formato:** la guía de REDAR pide el envío en Word. Este LaTeX sirve para escribir y revisar; el paquete en Word se genera aparte.
+
+## Reproducir el análisis
+
+Requisitos: Python ≥ 3.10 (pandas, numpy, scikit-learn, scipy, statsmodels, joblib, matplotlib) y R ≥ 4 (caret, randomForest).
+
+1. Copia la base en `analisis/code/ecoaerea.csv` (`.gitignore` impide subirla).
+2. Desde `analisis/code/`, ejecuta los scripts en orden, de `00_folds.py` a `14_figura_fe_errores.py`. El detalle, los tiempos y las salidas están en [`analisis/README_original.md`](analisis/README_original.md) y en el apartado de reproducción del apéndice S2.
+3. El apéndice S2 se construye con `python3 analisis/apendice/build_pdf.py` (pandoc y Playwright para Node).
+
+`analisis/fe_de_errores/` contiene el código del artículo de 2024 con la fórmula del modelo combinado corregida.
+
+## Licencias
+
+- **Código** (`analisis/`, `estilo-redar.sty`): MIT, ver [`LICENSE`](LICENSE).
+- **Base de datos** (Zenodo, acceso restringido): CC BY-NC 4.0.
+- **Texto del manuscrito y figuras:** no se licencian aquí; los derechos se rigen por el acuerdo de publicación con la revista.

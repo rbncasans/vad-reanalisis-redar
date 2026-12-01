@@ -1,0 +1,21 @@
+%% Resumen estructurado (250 palabras como máximo) y palabras clave (6 como máximo)
+%% Generado desde el Doc del original (1-dic-2026). Desde aquí se edita en LaTeX.
+
+\begin{abstract}[Resumen]
+\textbf{Antecedentes y objetivo.} Evaluar si otros métodos estadísticos y de aprendizaje automático mejoran un random forest publicado con 4 variables de exploración física para predecir la laringoscopia difícil (AUC-ROC 0,75).
+
+\textbf{Material y métodos.} Reanálisis de la cohorte prospectiva original (400 pacientes, 50 con Cormack-Lehane $\geq$ III). Se compararon con el random forest publicado 9 modelos nuevos (regresión logística, elastic-net con y sin splines, random forest, gradient boosting, un modelo entrenado con el grado de Cormack-Lehane completo y un procedimiento de selección automática del algoritmo) y los 2 modelos originales con ecografía. Se utilizó validación cruzada anidada de 4 particiones repetida 100 veces, con particiones comunes, y se evaluaron discriminación (AUC-ROC, test de DeLong), clasificación con umbral anidado, calibración y curva de aprendizaje.
+
+\textbf{Resultados.} Ningún modelo superó significativamente a la referencia (AUC-ROC 0,751). El mejor, un elastic-net con 11 predictores, alcanzó un AUC-ROC de 0,786 (diferencia +0,035; IC 95\% \textminus{}0,032 a +0,104; p = 0,32), y el procedimiento automático, 0,776. Una regresión logística con las 4 variables clásicas discriminó igual (0,759) y presentó mejor calibración (pendiente 0,86 vs. 0,33). Con el umbral elegido de forma anidada, el random forest clásico mostró una sensibilidad de 0,66 y una especificidad de 0,63 (publicadas: 0,84 y 0,60). La curva de aprendizaje se aplanó en 0,77. El modelo combinado con ecografía alcanzó un AUC-ROC de 0,756, y no 0,59 como se publicó.
+
+\textbf{Conclusiones.} Con estos predictores y este tamaño muestral, ningún método mejora de forma demostrable el modelo publicado, y una regresión logística sencilla ofrece la misma discriminación con mejor calibración.
+\end{abstract}
+
+\begin{keywords}[Palabras clave]
+Manejo de la vía aérea \sep
+Laringoscopia \sep
+Ecografía \sep
+Aprendizaje automático \sep
+Modelos estadísticos \sep
+Calibración
+\end{keywords}

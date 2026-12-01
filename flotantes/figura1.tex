@@ -1,0 +1,7 @@
+% Figura 1. El pie es el de figuras_articulo/Figura1_pie.txt.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/Figura1_roc_bandas.pdf}
+\caption[Curvas ROC de los modelos]{Curvas ROC de todos los modelos evaluados con las mismas 100 repeticiones de validación cruzada de 4 particiones (probabilidad promediada por paciente). Las bandas son intervalos de confianza al 95\% puntuales obtenidos por bootstrap de pacientes estratificado por clase (2.000 réplicas, promediado vertical). En cada panel, la línea punteada azul y su banda corresponden al random forest clásico publicado (referencia, último panel). Las bandas se solapan con la de la referencia en todo su recorrido salvo en el modelo de solo ecografía (inferior entre 0,18 y 0,38 de 1 \textminus{} especificidad) y en un tramo corto del random forest con 11 predictores (superior entre 0,66 y 0,70); al ser bandas puntuales, no equivalen a un contraste formal. Modelo clásico: edad, Mallampati, distancia tiromentoniana > 6 cm y test de la mordida.}
+\label{fig:roc}
+\end{figure}

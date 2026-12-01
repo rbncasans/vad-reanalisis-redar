@@ -1,0 +1,26 @@
+grupo,estudio,diseno,n_eventos_pct,resultado,ecografia,modelo,validacion,auc,ic_inf,ic_sup,ic_aproximado_hanley_mcneil,doi
+Madrid-Vázquez 2024 (modelos publicados),Madrid-Vázquez 2024,Prosp.,"400 / 50 (12,5)",CL ≥ III,—,RF clásico,CV,0.751,0.679,0.824,no,10.1016/j.redar.2023.12.002
+Madrid-Vázquez 2024 (modelos publicados),Madrid-Vázquez 2024,Prosp.,"400 / 50 (12,5)",CL ≥ III,"Cuerdas (A, B, C)",RF clínico + eco,CV,0.756,0.691,0.82,no,10.1016/j.redar.2023.12.002
+Madrid-Vázquez 2024 (modelos publicados),Madrid-Vázquez 2024,Prosp.,"400 / 50 (12,5)",CL ≥ III,"Cuerdas (A, B, C)",RF solo eco,CV,0.587,0.511,0.663,no,10.1016/j.redar.2023.12.002
+Este estudio (re-análisis con validación cruzada anidada),Este estudio,Prosp.,"400 / 50 (12,5)",CL ≥ III,"Cuerdas (A, B, C)","Elastic net, 11 var.",CV,0.786,0.728,0.845,no,
+Este estudio (re-análisis con validación cruzada anidada),Este estudio,Prosp.,"400 / 50 (12,5)",CL ≥ III,"Cuerdas (A, B, C)","Ordinal ridge, 11 var.",CV,0.783,0.722,0.843,no,
+Este estudio (re-análisis con validación cruzada anidada),Este estudio,Prosp.,"400 / 50 (12,5)",CL ≥ III,"Cuerdas (A, B, C)",AUTO,CV,0.776,0.715,0.837,no,
+Aprendizaje automático con ecografía,Wang B 2023,Secund.,"3958 / 270 (6,8)",CL ≥ III,"ATM, lengua",RF,CV,0.903,0.895,0.911,no,10.58888/2957-3912-2023-03-03
+Aprendizaje automático con ecografía,Demir Şenoğlu 2025,Prosp.,"329 / 62 (18,8)",Intub. difícil,"Hioides-tráquea, lengua",SVM,Test,0.85,0.708,0.992,sí,10.1186/s12871-025-03370-x
+Aprendizaje automático con ecografía,Sun 2026 (preprint),Prosp.,"1000 / 127 (12,7)",VAD compuesta,"Epiglotis, lengua, DHM",GAM,Test,0.802,0.693,0.911,sí,10.21203/rs.3.rs-11402308/v1
+Aprendizaje automático con ecografía,Fu 2026,n. c.,"903 / 189 (20,9)",CL ≥ III,"Imagen, 4 planos",CNN,Test,0.86,0.79,0.91,no,10.1371/journal.pone.0342339
+Aprendizaje automático con ecografía,Jin 2026,Prosp.,"1474 / 95 (6,4)",CL ≥ III vídeo,"Imagen hioides, lengua",CNN + LightGBM,Test,0.804,0.71,0.89,no,10.1186/s12871-026-03948-z
+"Regresión con ecografía, sin aprendizaje automático",Wang B 2022,Prosp.,"2254 / 142 (6,3)",CL ≥ III,"ATM, lengua",Nomograma,Aparente,0.933,0.912,0.954,no,10.1186/s12871-022-01567-y
+"Regresión con ecografía, sin aprendizaje automático",Xu 2022,Caso-cohorte,"1000 / 51 (5,1)",CL ≥ III,"DHM, lengua, ATM",Logística,Aparente,0.84,0.82,0.87,no,10.1186/s12871-022-01840-0
+"Regresión con ecografía, sin aprendizaje automático",Xia 2023,Casos-contr.,456 / n. c.,CL ≥ III vídeo,Raíz lingual,Nomograma,Test,0.956,0.915,0.997,no,10.21037/qims-23-95
+"Regresión con ecografía, sin aprendizaje automático",De Luis-Cabezón 2024,Prosp.,"102 / 12 (11,8)",CL ≥ III,"Tirohioidea, tiroides",Puntuación,Aparente,0.84,0.74,0.95,no,10.3389/fmed.2024.1334595
+"Regresión con ecografía, sin aprendizaje automático",Martínez-García 2021,Prosp.,50 / 16 (32),CL ≥ III,Piel-epiglotis,Una medida,Aparente,0.79,0.66,0.92,no,10.1007/s10877-020-00467-1
+"Regresión con ecografía, sin aprendizaje automático",Martínez-García 2021,Prosp.,50 / 16 (32),CL ≥ III,Piel-glotis,Una medida,Aparente,0.47,0.31,0.64,no,10.1007/s10877-020-00467-1
+Sin ecografía,Kim 2021,n. c.,1677 / n. c.,CL ≥ III,—,RF,Test,0.79,0.72,0.86,no,10.1186/s12871-021-01343-4
+Sin ecografía,Srivilaithon 2025,Retrosp.,4370 / n. c.,CL ≥ III (urg.),—,RF,Test,0.82,0.78,0.85,no,10.1186/s12873-025-01185-0
+Sin ecografía,Jin 2023,Casos-contr.,"8375 / 699 (8,3)",CL ≥ III vídeo,—,Nomograma,Test,0.829,0.8,0.857,no,10.3389/fmed.2023.1197536
+Sin ecografía,Yamanaka 2022,Prosp.,"10741 / 543 (5,1)",VAD (urg.),—,Ensemble,Test,0.74,0.686,0.794,sí,10.2196/28366
+Metaanálisis,Abosamak 2025,Mixto,47.044 / n. c. (13 est.),VAD (varias),Mixta,RF agrupado,Meta,0.76,0.67,0.85,no,10.1016/j.accpm.2025.101589
+Metaanálisis,Abosamak 2025,Mixto,47.044 / n. c. (13 est.),VAD (varias),Mixta,RL agrupada,Meta,0.77,0.69,0.86,no,10.1016/j.accpm.2025.101589
+Metaanálisis,Soni 2025,Observ.,854 / n. c. (4 est.),Lar. difícil,Piel-cuerdas,Una medida,Meta,0.87,0.78,0.89,no,10.1111/anae.16751
+Metaanálisis,Soni 2025,Observ.,2820 / n. c. (14 est.),Lar. difícil,Piel-epiglotis,Una medida,Meta,0.81,0.69,0.87,no,10.1111/anae.16751
