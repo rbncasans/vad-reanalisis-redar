@@ -5,6 +5,13 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{estilo-redar}[2026/12/01 Ajustes REDAR para cas-sc]
 
+% --- Versión anónima (revisión doble ciego) ---------------------------------
+% main_anonimo.tex define \versionanonima antes de cargar main.tex.
+% \anonimizar{texto normal}{texto de la versión anónima}
+\newif\ifanonimo
+\ifdefined\versionanonima \anonimotrue \fi
+\newcommand{\anonimizar}[2]{\ifanonimo#2\else#1\fi}
+
 % --- Idioma y letra ---------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
@@ -31,9 +38,9 @@
 \setcounter{secnumdepth}{0}        % apartados sin numerar
 \RequirePackage[right]{lineno}     % números de línea para la revisión
 \RequirePackage{ragged2e}
-\RequirePackage{caption}
-\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
-\AtBeginDocument{\RaggedRight}    % sin justificar ni partir palabras (guía de REDAR)
+% Notas y abreviaturas bajo las figuras y la tabla
+\newcommand{\notapie}{\scriptsize\linespread{1.1}\selectfont\raggedright}
+\AtBeginDocument{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}  % sin justificar ni partir palabras (guía de REDAR)
 \RequirePackage{xpatch}
 
 % --- Textos de la clase en castellano ---------------------------------------
@@ -122,6 +129,25 @@
    \__first_footerline:
    \hfill Página~\thepage {}~de~ \lastpage
   }
+}
+% Pies de figura y de tabla: letra pequeña, interlineado casi sencillo, «Figura 1.» con punto
+\cs_set:Npn \__make_fig_caption:nn #1#2
+{
+  \l_fig_align_tl
+  \skip_vertical:N \l_fig_abovecap_skip
+  \parbox{ \l_fig_width_dim }
+    { \RaggedRight \sffamily \footnotesize \linespread{1.1} \selectfont
+      \textbf{#1.}~#2 \par }
+  \skip_vertical:N \l_fig_belowcap_skip
+}
+\cs_set:Npn \__make_tbl_caption:nn #1#2
+{
+  \l_tbl_align_tl
+  \skip_vertical:N \l_tbl_abovecap_skip
+  \parbox{ \dimexpr(\l_tbl_width_dim) }
+    { \RaggedRight \sffamily \footnotesize \linespread{1.1} \selectfont
+      \textbf{#1.}~#2 \par \vskip4pt }
+  \skip_vertical:N \l_tbl_belowcap_skip
 }
 \ExplSyntaxOff
 \pagestyle{cas}  % vuelve a aplicar el pie traducido
