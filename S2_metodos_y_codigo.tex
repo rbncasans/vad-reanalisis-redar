@@ -1,0 +1,1360 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{spanish}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\input{suplementario/S2/cabecera_S2}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Material suplementario S2. Métodos detallados, resultados completos y código},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Material suplementario S2. Métodos detallados, resultados
+completos y código}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Reanálisis del modelo de predicción de laringoscopia difícil
+(Cormack-Lehane ≥ III) de Madrid-Vázquez et al., Rev Esp Anestesiol
+Reanim 2024}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Índice}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{cuxf3mo-usar-este-documento}{%
+\section{Cómo usar este documento}\label{cuxf3mo-usar-este-documento}}
+
+Este apéndice recoge todo lo que no cabe en el texto principal: cada
+decisión de análisis con su justificación, las fórmulas de cada métrica,
+los hiperparámetros explorados y elegidos, los resultados completos con
+los 2 protocolos de evaluación y el código íntegro. El objetivo es que
+cualquier lector pueda auditar el análisis y reproducirlo exactamente
+con el material suplementario S1 (código, datos y particiones).
+
+Lo hemos escrito pensando en 2 tipos de lectores. Por ello, cada
+apartado empieza con una explicación en lenguaje clínico y, después, da
+el detalle técnico que necesitaría un revisor de métodos. En este
+documento, AUC equivale al AUC-ROC del texto principal.
+
+\textbf{Contenido del material suplementario S1} (archivo
+\texttt{Material\_suplementario\_S1.zip}):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Carpeta / archivo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenido
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{code/ecoaerea.csv} & Base de datos anonimizada del estudio
+original, convertida sin cambios desde \texttt{ecoaerea.ods} \\
+\texttt{code/folds.csv} & Las 100 × 4 particiones de validación cruzada
+comunes a todos los modelos \\
+\texttt{code/00\_folds.py} \ldots{} \texttt{13\_figura\_literatura.py} &
+Código del análisis, en el orden en que se ejecuta (apartado 11) \\
+\texttt{results/} & Tablas de resultados y figuras generadas por el
+código \\
+\end{longtable}
+
+\hypertarget{datos}{%
+\section{Datos}\label{datos}}
+
+\hypertarget{origen}{%
+\subsection{Origen}\label{origen}}
+
+Se utilizó exclusivamente la base de datos anonimizada publicada como
+material suplementario del estudio original {[}1{]}, con 400 pacientes y
+sin datos ausentes. No se añadieron pacientes ni variables. La hoja de
+cálculo original (\texttt{ecoaerea.ods}) se convirtió a CSV con
+LibreOffice (\texttt{soffice\ -\/-headless\ -\/-convert-to\ csv}), sin
+ninguna manipulación.
+
+\hypertarget{variable-de-resultado}{%
+\subsection{Variable de resultado}\label{variable-de-resultado}}
+
+Laringoscopia difícil, definida como un grado ≥ III de la clasificación
+de Cormack-Lehane (columna \texttt{Cormack\_3\_o\_Mayor}), es decir, la
+no visualización de los cartílagos aritenoides. La distribución de los
+grados en la cohorte fue la siguiente:
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Grado de Cormack-Lehane & I & II & III & IV \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pacientes & 236 & 114 & 48 & 2 \\
+\end{longtable}
+
+Hay, por tanto, \textbf{50 eventos (12,5\%)}. El grado completo (I-IV)
+solo se utilizó como señal auxiliar de entrenamiento en el modelo
+«ordinal auxiliar» (apartado 5.7). Todos los modelos, incluido este, se
+evaluaron frente a la variable binaria Cormack-Lehane ≥ III, que es la
+que define la vía aérea difícil (VAD).
+
+\hypertarget{predictores}{%
+\subsection{Predictores}\label{predictores}}
+
+Se consideraron los 11 predictores preoperatorios primarios de la base
+de datos. La tabla S1 los describe según la variable de resultado, solo
+con fines descriptivos, ya que no se usaron contrastes univariantes para
+seleccionar variables.
+
+\textbf{Tabla S1.} Codificación de los predictores en el análisis y su
+distribución según la presencia de laringoscopia difícil (las mismas
+cifras, con porcentajes y la columna del total, forman la Tabla 1 del
+texto principal). Variables continuas: mediana {[}rango
+intercuartílico{]}; categóricas: n.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Predictor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Codificación en el análisis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cormack I-II (n = 350)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cormack III-IV (n = 50)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Edad (años) & Continua & 59,0 {[}45,0-68,0{]} & 64,5 {[}56,0-71,8{]} \\
+Sexo (varón) & Binaria & 146 & 26 \\
+Índice de masa corporal (kg/m²) & Continua & 25,6 {[}22,9-29,0{]} & 27,8
+{[}24,9-31,0{]} \\
+Apnea obstructiva del sueño & Binaria & 22 & 3 \\
+Mallampati I / II / III / IV & Ordinal 1-4 & 220 / 76 / 37 / 17 & 13 /
+14 / 14 / 9 \\
+Distancia tiromentoniana \textgreater{} 6 cm & Binaria & 305 & 31 \\
+Circunferencia cervical (cm) & Continua & 38,0 {[}35,0-41,5{]} & 40,0
+{[}38,0-44,0{]} \\
+Test de la mordida I / II / III & Ordinal 1-3 & 267 / 67 / 16 & 30 / 12
+/ 8 \\
+Distancia ecográfica A (mm) & Continua & 3,7 {[}2,8-5,2{]} & 4,5
+{[}3,4-6,4{]} \\
+Distancia ecográfica B (mm) & Continua & 8,1 {[}6,9-10,0{]} & 9,4
+{[}8,0-10,6{]} \\
+Distancia ecográfica C (mm) & Continua & 8,8 {[}7,6-10,6{]} & 10,3
+{[}9,1-12,0{]} \\
+\end{longtable}
+
+Las distancias ecográficas se tomaron de las columnas
+\texttt{ECO\_a\_mm}, \texttt{ECO\_b\_mm} y \texttt{ECO\_c\_mm} de la
+base.
+
+\textbf{Variables excluidas.} La base contiene además variables
+ecográficas derivadas: la media de B y C, la suma A + B + C
+(\texttt{ECO\_a\_b\_b}) y el área. Son combinaciones de A, B y C (por
+ejemplo, la correlación entre \texttt{ECO\_a\_b\_b} y A + B + C es
+prácticamente 1), de modo que incluirlas no añade información y solo
+introduce colinealidad. Por la misma razón, no se incluyeron las
+versiones dicotomizadas de Mallampati (≥ III) ni las codificaciones
+numéricas duplicadas.
+
+\textbf{Corrección de codificación.} En la variable distancia
+tiromentoniana (DTM), 2 registros presentaban el valor \texttt{"Si\ "}
+(con un espacio final). Al convertir la variable en factor, R la
+interpretaba como una tercera categoría distinta de \texttt{"Si"}. En
+los modelos nuevos se eliminó el espacio. Sin embargo, en la réplica del
+modelo publicado (apartado 3) se mantuvo a propósito, para reproducir el
+análisis original tal como se realizó.
+
+\hypertarget{ruxe9plica-del-modelo-publicado}{%
+\section{Réplica del modelo
+publicado}\label{ruxe9plica-del-modelo-publicado}}
+
+\textbf{En lenguaje clínico.} Antes de intentar mejorar el modelo,
+comprobamos que podíamos reproducir lo publicado con el mismo código y
+la misma semilla aleatoria. Después, repetimos el mismo modelo con las
+particiones comunes que utilizan todos los modelos nuevos, de forma que
+las comparaciones se hicieran sobre pacientes idénticos.
+
+\hypertarget{modelo-y-cuxf3digo}{%
+\subsection{Modelo y código}\label{modelo-y-cuxf3digo}}
+
+El modelo publicado es un random forest {[}4{]} ajustado con el paquete
+\texttt{caret} {[}3{]} en R:
+
+\begin{itemize}
+\tightlist
+\item
+  Fórmula del modelo «clásico»:
+  \texttt{Cormack\_3\_o\_Mayor\ \textasciitilde{}\ MallampatiFactor\ +\ DTM6CM\ +\ Mordida\ +\ Edad}.
+\item
+  Fórmula del modelo «combinado»: la anterior más \texttt{ECO\_a\_b\_b}
+  (suma A + B + C).
+\item
+  Fórmula del modelo «solo ecografía»:
+  \texttt{Cormack\_3\_o\_Mayor\ \textasciitilde{}\ ECO\_a\_b\_b}.
+\item
+  \texttt{method\ =\ "rf"} (paquete randomForest, 500 árboles por
+  defecto), \texttt{preProc\ =\ c("center",\ "scale")},
+  \texttt{metric\ =\ "ROC"}.
+\item
+  \texttt{trainControl(method\ =\ "repeatedcv",\ number\ =\ 4,\ repeats\ =\ 100,\ classProbs\ =\ TRUE,\ savePredictions\ =\ TRUE)},
+  con \texttt{set.seed(100)}.
+\item
+  El parámetro \texttt{mtry} se eligió con la rejilla por defecto de
+  \texttt{caret}. Se eligió \texttt{mtry\ =\ 2} en todos los modelos.
+\end{itemize}
+
+\hypertarget{cuxf3mo-se-calcularon-las-muxe9tricas-publicadas-protocolo-a}{%
+\subsection{Cómo se calcularon las métricas publicadas («protocolo
+A»)}\label{cuxf3mo-se-calcularon-las-muxe9tricas-publicadas-protocolo-a}}
+
+El análisis original utilizó el paquete MLeval, que realiza los
+siguientes pasos:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Para cada paciente promedia las 100 probabilidades fuera de partición
+  (una por repetición) del valor de \texttt{mtry} elegido.
+\item
+  Con esas 400 probabilidades calcula la curva ROC y el AUC.
+\item
+  Elige el punto de corte que maximiza el índice de Youden (J =
+  sensibilidad + especificidad − 1) {[}9{]} \textbf{sobre esas mismas
+  400 probabilidades} y da la sensibilidad y la especificidad en ese
+  punto.
+\end{enumerate}
+
+El paso 3 es optimista, ya que el punto de corte se elige con los mismos
+pacientes con los que se evalúa. Además, \texttt{mtry} se eligió con el
+AUC de las mismas particiones con las que después se evalúa, es decir,
+sin validación anidada {[}8{]}. En el análisis denominamos a esto
+\textbf{protocolo A}, y lo mantenemos solo para comparar con lo
+publicado.
+
+\hypertarget{particiones-comunes}{%
+\subsection{Particiones comunes}\label{particiones-comunes}}
+
+Para la segunda versión de la réplica, se pasaron a \texttt{caret} las
+particiones del archivo \texttt{folds.csv} mediante
+\texttt{trainControl(method\ =\ "cv",\ index\ =\ ...,\ indexOut\ =\ ...)}.
+De esta forma, el random forest publicado y todos los modelos nuevos se
+evalúan exactamente con los mismos 400 subconjuntos de entrenamiento y
+de evaluación. Este modelo (\texttt{R\_shared\_clasico} en el código) es
+la \textbf{referencia} de todas las comparaciones.
+
+\hypertarget{el-error-del-cuxf3digo-en-el-modelo-combinado}{%
+\subsection{El error del código en el modelo
+combinado}\label{el-error-del-cuxf3digo-en-el-modelo-combinado}}
+
+Existen 2 versiones del código original
+(\texttt{estadistica\_lucas.Rmd}). En la que generó la figura publicada
+(figuras en grises, cuya leyenda coincide con la figura 2D del
+artículo), la fórmula del modelo combinado (\texttt{modelC}) era
+\texttt{Cormack\_3\_o\_Mayor\ \textasciitilde{}\ ECO\_a\_b\_b}, es
+decir, se omitieron las variables clínicas (Mallampati, DTM, mordida y
+edad), y el «modelo combinado» era en realidad otro modelo de solo
+ecografía. En la otra versión (figuras en color), la fórmula es
+correcta, pero los nombres que se pasan a MLeval (\texttt{gnames}) no
+siguen el orden de los modelos, de modo que el modelo de solo ecografía
+queda etiquetado como «Modelo combinado». Con cualquiera de las 2, el
+AUC de 0,59 publicado para el modelo combinado es el de la ecografía
+aislada (réplica: 0,587). El modelo combinado real, con la fórmula
+corregida, presenta un AUC de 0,756, prácticamente igual al del clásico.
+Hemos comunicado el error a la revista en una fe de errores aparte.
+
+\hypertarget{esquema-de-validaciuxf3n}{%
+\section{Esquema de validación}\label{esquema-de-validaciuxf3n}}
+
+\hypertarget{particiones-externas}{%
+\subsection{Particiones externas}\label{particiones-externas}}
+
+\textbf{En lenguaje clínico.} Se divide la muestra en 4 partes con la
+misma proporción de VAD. Se entrena con 3 y se evalúa con la cuarta,
+rotando hasta que cada paciente se ha evaluado una vez. Como el
+resultado depende de cómo caiga el reparto, el proceso se repite 100
+veces con repartos distintos.
+
+\textbf{Detalle.} \texttt{00\_folds.py} genera 100 repeticiones de
+\texttt{StratifiedKFold(n\_splits\ =\ 4,\ shuffle\ =\ True)} con semilla
+\texttt{1000\ +\ r} en la repetición r. Cada partición de evaluación
+tiene 100 pacientes (12-13 eventos), y cada partición de entrenamiento,
+300 (37-38 eventos). Las particiones se generaron una sola vez y se
+guardaron en \texttt{folds.csv}. Todos los modelos, en R y en Python,
+utilizan exactamente estas particiones, de modo que todas las
+comparaciones son pareadas, es decir, el mismo paciente se predice con
+la misma partición de entrenamiento en todos los modelos.
+
+\hypertarget{validaciuxf3n-cruzada-anidada}{%
+\subsection{Validación cruzada
+anidada}\label{validaciuxf3n-cruzada-anidada}}
+
+\textbf{En lenguaje clínico.} Muchos modelos tienen «ajustes» (por
+ejemplo, cuánto se penalizan los coeficientes o cuántas variables mira
+cada árbol) y necesitan, además, un punto de corte para clasificar. Si
+esos ajustes y ese punto de corte se eligen viendo a los pacientes con
+los que se evalúa, el resultado sale mejor de lo que será con pacientes
+nuevos. En la validación anidada, todas esas decisiones se toman
+\textbf{solo} con los pacientes de entrenamiento, mediante una segunda
+validación cruzada interna. Los pacientes de evaluación no intervienen
+en nada hasta el momento de predecirlos.
+
+\textbf{Algoritmo.} Para cada una de las 400 particiones externas (100
+repeticiones × 4):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Se separan los 300 pacientes de entrenamiento (E) de los 100 de
+  evaluación (T).
+\item
+  Sobre E se construye una validación cruzada interna estratificada de 5
+  particiones × 2 repeticiones (semilla
+  \texttt{10000·rep\ +\ 100·partición\ +\ repetición\ interna}).
+\item
+  Para cada modelo candidato y cada combinación de hiperparámetros se
+  obtienen las predicciones internas fuera de partición sobre E y se
+  calcula su AUC (media de las 2 repeticiones internas).
+\item
+  En cada familia de modelos se elige la combinación con mayor AUC
+  interna. El procedimiento \textbf{AUTO} elige, además, la familia con
+  mayor AUC interna.
+\item
+  El punto de corte se elige con el índice de Youden sobre las
+  predicciones internas (media de las 2 repeticiones) de la
+  configuración elegida.
+\item
+  Se reajusta la configuración elegida con los 300 pacientes de E y se
+  predicen los 100 pacientes de T. Se guarda para cada paciente la
+  probabilidad y el punto de corte.
+\end{enumerate}
+
+Al terminar, cada paciente tiene 100 predicciones (una por repetición),
+todas obtenidas con modelos en cuyo entrenamiento, ajuste y elección de
+umbral no participó.
+
+\textbf{Por qué el procedimiento AUTO.} Si un analista prueba varios
+algoritmos y publica el mejor, el AUC del ganador es optimista, porque
+también se ha elegido viendo los datos («sesgo del ganador»). AUTO
+repite esa elección de algoritmo dentro de cada partición de
+entrenamiento, de modo que su AUC es una estimación honesta de lo que
+obtiene la estrategia «probar varios métodos y quedarse con el mejor».
+
+\hypertarget{modelos-candidatos}{%
+\section{Modelos candidatos}\label{modelos-candidatos}}
+
+Todos los modelos de este apartado se ajustaron en Python con
+scikit-learn v1.9.1 {[}13{]}. Las variables continuas se estandarizaron
+(media 0, desviación típica 1) con los parámetros calculados solo en la
+partición de entrenamiento correspondiente. La tabla S2 resume los
+hiperparámetros explorados y cuál se eligió con más frecuencia en las
+400 particiones externas.
+
+\textbf{Tabla S2.} Hiperparámetros explorados y elegidos en el bucle
+interno.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Predictores
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rejilla explorada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Configuración elegida (n de 400 particiones)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RF clásico reimplementado & 4 clásicos (codificación \emph{one-hot}) &
+\texttt{max\_features} 1, 2, 4; 300 árboles & 4 (300); 2 (65); 1 (35) \\
+Logística clásica & 4 clásicos & Sin hiperparámetros & (400) \\
+Elastic-net & 11 & C: 0,01; 0,03; 0,1; 0,3; 1; 3 × proporción L1: 0;
+0,5; 1 & C = 0,01, L1 = 0 (374); C = 0,03, L1 = 0 (25); C = 0,1, L1 =
+0,5 (1) \\
+Elastic-net con splines & 11 (splines en las 6 continuas) & C: 0,01;
+0,03; 0,1; 0,3; 1 × L1: 0; 1 & C = 1, L1 = 0 (203); C = 0,3, L1 = 0
+(115); otras (82) \\
+Random forest & 11 & \texttt{max\_features} 2, 4 × hoja mínima 1, 5, 15;
+300 árboles & 2 y 15 (261); 4 y 15 (76); otras (63) \\
+Gradient boosting & 11 & Profundidad 1, 2 × iteraciones 50, 150; tasa
+0,05; L2 = 1; hoja mínima 10 & Prof.~1, 150 it. (186); prof. 1, 50 it.
+(119); prof. 2, 50 it. (84); prof. 2, 150 it. (11) \\
+Ordinal auxiliar, clásico & 4 clásicos & α: 1, 10, 100 & α = 100
+(394) \\
+Ordinal auxiliar, todos & 11 & α: 1, 3, 10, 30, 100, 300 & α = 300
+(398) \\
+AUTO & Según familia & Todas las anteriores salvo las ordinales &
+Elastic-net (332), elastic-net con splines (52), logística clásica (10),
+RF clásico (5), gradient boosting (1) \\
+\end{longtable}
+
+\hypertarget{random-forest-cluxe1sico-reimplementado}{%
+\subsection{Random forest clásico
+reimplementado}\label{random-forest-cluxe1sico-reimplementado}}
+
+\textbf{Qué es.} El mismo modelo que el publicado (edad, Mallampati,
+distancia tiromentoniana y test de la mordida), reimplementado en
+Python. La única diferencia de fondo es que \texttt{max\_features} (el
+equivalente de \texttt{mtry}) se elige en el bucle interno. Las
+variables categóricas se codificaron con una columna por categoría
+(\emph{one-hot}), como hace \texttt{caret}.
+
+\textbf{Para qué.} Mide cuánto del AUC publicado se debe a elegir
+\texttt{mtry} con los mismos datos con los que se evalúa.
+
+\hypertarget{regresiuxf3n-loguxedstica-con-las-4-variables-cluxe1sicas}{%
+\subsection{Regresión logística con las 4 variables
+clásicas}\label{regresiuxf3n-loguxedstica-con-las-4-variables-cluxe1sicas}}
+
+\textbf{Qué es.} Una regresión logística sin penalizar con las mismas 4
+variables del modelo publicado, con Mallampati y test de la mordida como
+ordinales:
+
+\[\operatorname{logit} P(\text{CL} \geq \text{III}) = \beta_0 + \beta_1\,\text{Edad} + \beta_2\,\text{Mallampati} + \beta_3\,\text{DTM}_{>6\,\text{cm}} + \beta_4\,\text{Mordida}\]
+
+\textbf{Para qué.} Es el comparador más sencillo posible y responde a la
+pregunta de si el random forest aporta algo frente a la estadística
+clásica con la misma información. Con 4 parámetros y unos 37 eventos por
+partición de entrenamiento (unos 9 eventos por parámetro), es el único
+modelo no penalizado razonable con este tamaño muestral {[}5{]}.
+
+\hypertarget{regresiuxf3n-loguxedstica-penalizada-elastic-net}{%
+\subsection{Regresión logística penalizada
+(elastic-net)}\label{regresiuxf3n-loguxedstica-penalizada-elastic-net}}
+
+\textbf{Qué es.} Una regresión logística con los 11 predictores en la
+que los coeficientes se «encogen» hacia cero para evitar el sobreajuste
+{[}6{]}. scikit-learn minimiza:
+
+\[\min_{\beta}\; \frac{1-\rho}{2}\,\lVert\beta\rVert_2^2 + \rho\,\lVert\beta\rVert_1 \;-\; C\sum_{i=1}^{n}\Big[y_i \log p_i + (1-y_i)\log(1-p_i)\Big]\]
+
+donde C es la inversa de la fuerza de penalización (C pequeño, más
+penalización) y ρ es la proporción L1. Con ρ = 0, el modelo es una
+regresión ridge, que encoge todos los coeficientes sin anular ninguno;
+con ρ = 1, es un lasso, que puede anular coeficientes, es decir,
+selecciona variables; los valores intermedios combinan ambos
+comportamientos. La selección de variables, si la hay, se produce dentro
+del bucle interno y, por tanto, no contamina la evaluación.
+
+\textbf{Para qué.} Con 4,5 eventos por predictor, una logística sin
+penalizar con los 11 predictores sobreajustaría. La penalización permite
+utilizar toda la información disponible, incluidas las medidas
+ecográficas, sin ese sobreajuste.
+
+\textbf{Observación.} En 374 de las 400 particiones se eligió la
+penalización más fuerte de la rejilla (C = 0,01, ridge). Con
+penalizaciones tan fuertes, los coeficientes quedan muy encogidos y las
+probabilidades predichas se concentran cerca de la prevalencia, lo que
+explica la pendiente de calibración de 2,05, es decir, predicciones
+demasiado moderadas (apartado 6.4). El AUC solo depende del orden de las
+predicciones y es poco sensible a ese encogimiento, por lo que es poco
+probable que ampliar la rejilla cambie la discriminación, aunque sí
+podría modificar la calibración.
+
+\hypertarget{elastic-net-con-splines}{%
+\subsection{Elastic-net con splines}\label{elastic-net-con-splines}}
+
+\textbf{Qué es.} El mismo modelo que el anterior, pero cada una de las 6
+variables continuas (edad, IMC, circunferencia cervical y distancias A,
+B y C) entra en forma de curva en lugar de recta. Un \emph{spline}
+divide el rango de la variable en tramos y ajusta en cada uno un
+polinomio cúbico que se une suavemente con los vecinos. Así, por
+ejemplo, el riesgo puede subir con la edad solo a partir de cierto
+punto.
+
+\textbf{Detalle.}
+\texttt{SplineTransformer(n\_knots\ =\ 3,\ degree\ =\ 3)} de
+scikit-learn, aplicado tras estandarizar: B-splines cúbicos con 3 nodos
+equiespaciados entre el mínimo y el máximo de la partición de
+entrenamiento, que generan 5 funciones base por variable continua (30
+columnas en total), más las 5 variables binarias u ordinales
+estandarizadas. Fuera del rango de entrenamiento la curva se mantiene
+constante. Sobre esas columnas se ajusta el elastic-net con la rejilla
+de la Tabla S2.
+
+\textbf{Para qué.} Comprueba si la relación lineal (en escala logit) de
+las variables continuas limita al modelo logístico.
+
+\hypertarget{random-forest-con-los-11-predictores}{%
+\subsection{Random forest con los 11
+predictores}\label{random-forest-con-los-11-predictores}}
+
+\textbf{Qué es.} Un conjunto de 300 árboles de decisión, cada uno
+entrenado con una muestra bootstrap de pacientes y mirando en cada
+división solo un subconjunto aleatorio de variables
+(\texttt{max\_features}) {[}4{]}. La predicción es la proporción de
+árboles que «votan» vía aérea difícil. El tamaño mínimo de hoja limita
+lo pequeños que pueden ser los grupos finales y, por tanto, el
+sobreajuste.
+
+\textbf{Para qué.} Es el mismo tipo de modelo que el publicado, pero con
+toda la información disponible.
+
+\hypertarget{gradient-boosting-con-los-11-predictores}{%
+\subsection{Gradient boosting con los 11
+predictores}\label{gradient-boosting-con-los-11-predictores}}
+
+\textbf{Qué es.} Una suma de árboles pequeños (1 o 2 divisiones de
+profundidad) construidos en secuencia, cada uno corrigiendo los errores
+de los anteriores {[}7{]}. Se usó
+\texttt{HistGradientBoostingClassifier} con tasa de aprendizaje 0,05,
+regularización L2 = 1 y un mínimo de 10 pacientes por hoja, es decir,
+una configuración muy conservadora adecuada a 50 eventos. Con
+profundidad 1, el modelo es aditivo (sin interacciones), similar a una
+logística con efectos no lineales; con profundidad 2 permite
+interacciones de dos variables.
+
+\textbf{Para qué.} Representa a los métodos de \emph{boosting} (XGBoost,
+LightGBM, etc.), que suelen rendir mejor en datos tabulares de gran
+tamaño.
+
+\hypertarget{modelo-ordinal-auxiliar}{%
+\subsection{Modelo «ordinal auxiliar»}\label{modelo-ordinal-auxiliar}}
+
+\textbf{En lenguaje clínico.} La etiqueta binaria trata igual a un
+Cormack I que a un Cormack II, aunque el II está «más cerca» de ser
+difícil. Este modelo aprende del grado completo (I a IV), lo que le da
+más información para entrenar, pero al final da exactamente lo mismo que
+los demás, es decir, la probabilidad de Cormack ≥ III. No es un modelo
+que prediga el grado; el grado solo se utiliza como señal de
+entrenamiento.
+
+\textbf{Detalle.} En cada partición de entrenamiento:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Se ajusta una regresión ridge (con predictores estandarizados) sobre
+  el grado de Cormack tratado como número (1-4):
+  \(s = \gamma_0 + \sum_j \gamma_j x_j\), con penalización α elegida en
+  el bucle interno.
+\item
+  Con la puntuación s de los pacientes de entrenamiento se ajusta una
+  regresión logística sin penalizar frente a la variable binaria:
+  \(P(\text{CL} \geq \text{III}) = 1/\big(1 + e^{-(\delta_0 + \delta_1 s)}\big)\).
+\item
+  Para los pacientes de evaluación se calcula s con los coeficientes del
+  paso 1 y la probabilidad con los del paso 2.
+\end{enumerate}
+
+Hay 164 pacientes con Cormack ≥ II frente a 50 con ≥ III, de ahí que el
+grado completo contenga más información sobre la dificultad. Se ajustó
+con las 4 variables clásicas y con los 11 predictores. Al igual que con
+el elastic-net, se eligió casi siempre la penalización más fuerte de la
+rejilla (α = 300 con 11 predictores), pero en este caso la calibración
+fue buena (pendiente 0,84), ya que el paso 2 recalibra la puntuación.
+
+Este modelo no forma parte de las opciones de AUTO, ya que se añadió
+después de diseñar dicho procedimiento. Se evaluó con exactamente las
+mismas particiones y el mismo bucle interno.
+
+\hypertarget{por-quuxe9-no-se-aplicuxf3-remuestreo-de-clases}{%
+\subsection{Por qué no se aplicó remuestreo de
+clases}\label{por-quuxe9-no-se-aplicuxf3-remuestreo-de-clases}}
+
+Con un 12,5\% de eventos es frecuente aplicar sobremuestreo (por
+ejemplo, SMOTE) o ponderar las clases. No lo hicimos por 2 razones. La
+primera es que el AUC no depende del desequilibrio de clases, sino solo
+del orden de las predicciones. La segunda es que el remuestreo
+distorsiona las probabilidades predichas, que dejan de reflejar el
+riesgo real, lo que empeora la calibración {[}12{]}. El desequilibrio se
+tuvo en cuenta utilizando particiones estratificadas, eligiendo el punto
+de corte con el índice de Youden en lugar del 0,5 por defecto, e
+informando de los valores predictivos y del área bajo la curva
+precisión-sensibilidad (AUPRC).
+
+\hypertarget{muxe9tricas-y-anuxe1lisis-estaduxedstico}{%
+\section{Métricas y análisis
+estadístico}\label{muxe9tricas-y-anuxe1lisis-estaduxedstico}}
+
+\hypertarget{discriminaciuxf3n}{%
+\subsection{Discriminación}\label{discriminaciuxf3n}}
+
+\textbf{AUC con probabilidades promediadas (métrica principal).} Para
+cada paciente se promediaron sus 100 probabilidades fuera de partición y
+se calculó el AUC con esas 400 probabilidades, igual que en el estudio
+original. El IC 95\% se obtuvo con el método de DeLong {[}10{]}, con la
+implementación rápida de Sun y Xu {[}11{]}.
+
+\textbf{AUC por repetición.} Se calculó también el AUC en cada una de
+las 100 repeticiones (con las 400 predicciones de esa repetición), y se
+presentan su media y sus percentiles 2,5 y 97,5. Este intervalo
+\textbf{no} es un intervalo de confianza: refleja solo la variabilidad
+debida al reparto de las particiones, y no la incertidumbre por el
+tamaño de la muestra, por lo que es mucho más estrecho.
+
+\textbf{AUPRC.} Área bajo la curva precisión-sensibilidad (precisión
+media), útil con clases desequilibradas. Su valor sin información es la
+prevalencia (0,125).
+
+\hypertarget{comparaciuxf3n-con-el-modelo-de-referencia}{%
+\subsection{Comparación con el modelo de
+referencia}\label{comparaciuxf3n-con-el-modelo-de-referencia}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Test de DeLong pareado} sobre las probabilidades promediadas
+  de cada modelo y de la referencia (\texttt{R\_shared\_clasico}),
+  teniendo en cuenta la correlación entre ambos AUC por proceder de los
+  mismos pacientes {[}10{]}.
+\item
+  \textbf{Bootstrap de pacientes} (2.000 réplicas, semilla 1): en cada
+  réplica se remuestrean los 400 pacientes con reemplazo y se calcula
+  ΔAUC = AUC(modelo) − AUC(referencia) con las probabilidades
+  promediadas; el IC 95\% son los percentiles 2,5 y 97,5.
+\item
+  \textbf{Porcentaje de repeticiones en que el modelo supera a la
+  referencia.} Al igual que el AUC por repetición, mide la estabilidad
+  frente al reparto de particiones y no la significación estadística.
+  Así, un modelo puede ganar en el 99\% de las repeticiones con una
+  diferencia no significativa si la diferencia es pequeña pero
+  constante.
+\end{itemize}
+
+\hypertarget{clasificaciuxf3n-sensibilidad-especificidad-y-valores-predictivos}{%
+\subsection{Clasificación: sensibilidad, especificidad y valores
+predictivos}\label{clasificaciuxf3n-sensibilidad-especificidad-y-valores-predictivos}}
+
+Se calcularon con dos protocolos:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Protocolo A (publicado).} Umbral de Youden elegido sobre las
+  propias probabilidades promediadas, como en MLeval, con IC 95\% de
+  Wilson. Es optimista y se da solo para comparar con lo publicado.
+\item
+  \textbf{Protocolo B (anidado, el que se presenta en el texto).} Se
+  aplica a cada paciente el umbral elegido en el bucle interno de su
+  partición de entrenamiento. Se calculan sensibilidad, especificidad,
+  VPP y VPN en cada repetición y se dan su media y los percentiles 2,5 y
+  97,5 de las 100 repeticiones.
+\end{itemize}
+
+\textbf{Especificidad a sensibilidad fija.} Para comparar los modelos en
+un mismo punto de trabajo, con las probabilidades promediadas se buscó
+el umbral más alto que capta al menos el 84\% (sensibilidad publicada) o
+el 90\% de los 50 eventos, y se calculó la especificidad en ese umbral.
+Para cada modelo se obtuvo un IC 95\%, y otro para la diferencia frente
+a la referencia, mediante un bootstrap pareado de pacientes (2.000
+réplicas, semilla 3). Esta comparación también es descriptiva, ya que el
+umbral se fija sobre los mismos datos.
+
+\hypertarget{calibraciuxf3n}{%
+\subsection{Calibración}\label{calibraciuxf3n}}
+
+\textbf{En lenguaje clínico.} Un modelo bien calibrado es aquel en el
+que, de cada 100 pacientes a los que asigna un riesgo del 20\%, unos 20
+presentan realmente una VAD. La discriminación (AUC) solo mide si el
+modelo ordena bien a los pacientes, mientras que la calibración mide si
+las cifras de riesgo son creíbles {[}12{]}.
+
+\textbf{Detalle.} En cada repetición se ajustaron dos regresiones
+logísticas sobre las 400 predicciones fuera de partición, con
+\(\eta_i = \operatorname{logit}(\hat p_i)\):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pendiente de calibración} b, en
+  \(\operatorname{logit} P(y_i = 1) = a + b\,\eta_i\). El ideal es 1. Si
+  b \textless{} 1 las predicciones son demasiado extremas (típico del
+  sobreajuste); si b \textgreater{} 1 son demasiado moderadas (típico de
+  un exceso de penalización).
+\item
+  \textbf{Calibración en conjunto} (\emph{calibration-in-the-large}) a,
+  en \(\operatorname{logit} P(y_i = 1) = a + \eta_i\) (η como término
+  fijo). El ideal es 0. Si a \textgreater{} 0 el modelo infraestima el
+  riesgo global; si a \textless{} 0 lo sobreestima.
+\item
+  \textbf{Índice de Brier}: \(\frac{1}{n}\sum_i (\hat p_i - y_i)^2\).
+  Menor es mejor; un modelo que predijera siempre la prevalencia
+  obtendría 0,125 × 0,875 ≈ 0,109.
+\end{itemize}
+
+Se presentan las medias de las 100 repeticiones. Las curvas de
+calibración (figura 3 del texto principal) agrupan a los pacientes por
+quintiles de probabilidad promediada y comparan la probabilidad media
+predicha con la proporción observada.
+
+\hypertarget{bandas-de-confianza-de-las-curvas-roc}{%
+\subsection{Bandas de confianza de las curvas
+ROC}\label{bandas-de-confianza-de-las-curvas-roc}}
+
+Bootstrap de pacientes estratificado por clase (se remuestrean por
+separado los 50 eventos y los 350 no eventos; 2.000 réplicas, semilla
+11). En cada réplica se calcula la curva ROC con las probabilidades
+promediadas y se interpola la sensibilidad en una rejilla fija de 1 −
+especificidad (0 a 1 en pasos de 0,02; promediado vertical). La banda
+son los percentiles 2,5 y 97,5 punto a punto. Son bandas puntuales, no
+simultáneas.
+
+\hypertarget{curva-de-aprendizaje}{%
+\subsection{Curva de aprendizaje}\label{curva-de-aprendizaje}}
+
+\textbf{En lenguaje clínico.} Si el AUC sigue subiendo al dar al modelo
+más pacientes, el problema es el tamaño muestral, y merece la pena
+recoger más casos. Si se estanca, el límite está en la información que
+aportan los predictores, y más pacientes no lo resolverán.
+
+\textbf{Detalle.} Con las particiones externas de las primeras 50
+repeticiones, en cada partición se tomó una submuestra estratificada del
+25, 40, 55, 70, 85 o 100\% de los pacientes de entrenamiento (de 75 a
+300 pacientes, de unos 9 a 37 eventos), se ajustó el modelo y se evaluó
+en la partición de evaluación \textbf{completa}. Para aislar el efecto
+del tamaño se usaron hiperparámetros fijos, sin bucle interno: logística
+con las 4 variables clásicas, logística ridge con los 11 predictores (C
+= 0,1) y modelo ordinal auxiliar con los 11 predictores (α = 30). Se da
+la media y la desviación típica de las 50 repeticiones del AUC de cada
+repetición (calculado con las 400 predicciones fuera de partición de esa
+repetición).
+
+\hypertarget{significaciuxf3n-y-multiplicidad}{%
+\subsection{Significación y
+multiplicidad}\label{significaciuxf3n-y-multiplicidad}}
+
+Se consideraron significativos valores de p \textless{} 0,05
+bilaterales. No se ajustó por comparaciones múltiples, ya que el
+análisis es exploratorio y ninguna mejora fue significativa ni siquiera
+sin ajuste, por lo que un ajuste solo habría reforzado la conclusión.
+Los resultados se interpretan sobre todo por la magnitud de las
+diferencias y sus intervalos de confianza.
+
+\hypertarget{resultados-completos}{%
+\section{Resultados completos}\label{resultados-completos}}
+
+\hypertarget{tablas-de-resultados}{%
+\subsection{Tablas de resultados}\label{tablas-de-resultados}}
+
+\textbf{Tabla S3a.} Discriminación y comparación con el modelo de
+referencia (RF clásico publicado, particiones comunes). AUC:
+probabilidades promediadas por paciente (IC 95\% de DeLong). AUC por
+repetición: media (percentiles 2,5-97,5) de las 100 repeticiones. ΔAUC:
+diferencia con la referencia (IC 95\% bootstrap). p: DeLong pareado. \%
+gana: porcentaje de repeticiones en que el AUC supera al de la
+referencia.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC (IC 95\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC por repetición
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ΔAUC (IC 95\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\% gana
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Referencia: RF clásico} & 0,751 (0,678-0,825) & 0,737
+(0,703-0,769) & --- & --- & --- \\
+RF combinado (clásico + A+B+C) & 0,759 (0,696-0,822) & 0,747
+(0,716-0,780) & +0,008 (−0,030 a +0,047) & 0,70 & 71 \\
+RF solo ecografía A+B+C & 0,587 (0,511-0,663) & 0,555 (0,502-0,612) &
+−0,164 (−0,272 a −0,061) & 0,002 & 0 \\
+RF clásico, mtry anidado & 0,718 (0,645-0,791) & 0,708 (0,666-0,746) &
+−0,033 (−0,068 a −0,000) & 0,066 & 4 \\
+Logística, 4 clásicas & 0,759 (0,685-0,832) & 0,756 (0,735-0,770) &
++0,007 (−0,042 a +0,056) & 0,78 & 86 \\
+Elastic-net, 11 & 0,786 (0,728-0,845) & 0,781 (0,746-0,796) & +0,035
+(−0,032 a +0,104) & 0,32 & 99 \\
+Elastic-net con splines & 0,772 (0,706-0,839) & 0,764 (0,736-0,789) &
++0,021 (−0,043 a +0,082) & 0,52 & 87 \\
+Random forest, 11 & 0,733 (0,674-0,793) & 0,725 (0,692-0,758) & −0,018
+(−0,083 a +0,046) & 0,60 & 31 \\
+Gradient boosting, 11 & 0,740 (0,676-0,804) & 0,719 (0,670-0,753) &
+−0,012 (−0,068 a +0,044) & 0,70 & 23 \\
+Ordinal auxiliar, 4 clásicas & 0,757 (0,682-0,832) & 0,758 (0,741-0,769)
+& +0,006 (−0,045 a +0,054) & 0,82 & 88 \\
+Ordinal auxiliar, 11 & 0,783 (0,722-0,843) & 0,779 (0,755-0,794) &
++0,031 (−0,038 a +0,102) & 0,38 & 99 \\
+AUTO & 0,776 (0,715-0,837) & 0,762 (0,685-0,795) & +0,024 (−0,039 a
++0,087) & 0,45 & 78 \\
+\end{longtable}
+
+\textbf{Tabla S3b.} Clasificación y calibración. Sens./Esp.: protocolo
+anidado (media y percentiles 2,5-97,5 de 100 repeticiones). AUPRC: área
+bajo la curva precisión-sensibilidad (sin información: 0,125). Pend.:
+pendiente de calibración (ideal 1). CITL: calibración en conjunto (ideal
+0). Brier: ideal 0; predecir siempre la prevalencia da 0,109.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sensibilidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Especificidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUPRC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pend.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CITL
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Referencia: RF clásico} & --- & --- & 0,313 & 0,107 & 0,33 &
+1,37 \\
+RF combinado (clásico + A+B+C) & --- & --- & 0,309 & 0,104 & 0,51 &
+0,77 \\
+RF solo ecografía A+B+C & --- & --- & 0,159 & 0,145 & 0,05 & 0,28 \\
+RF clásico, mtry anidado & 0,66 (0,51-0,81) & 0,63 (0,55-0,71) & 0,261 &
+0,124 & 0,23 & −0,01 \\
+Logística, 4 clásicas & 0,63 (0,53-0,70) & 0,75 (0,70-0,82) & 0,328 &
+0,099 & 0,86 & 0,00 \\
+Elastic-net, 11 & 0,73 (0,64-0,82) & 0,68 (0,61-0,73) & 0,311 & 0,101 &
+2,05 & 0,00 \\
+Elastic-net con splines & 0,63 (0,54-0,72) & 0,76 (0,67-0,82) & 0,319 &
+0,099 & 0,93 & −0,01 \\
+Random forest, 11 & 0,77 (0,63-0,93) & 0,54 (0,47-0,64) & 0,222 & 0,103
+& 1,10 & 0,00 \\
+Gradient boosting, 11 & 0,69 (0,52-0,82) & 0,61 (0,51-0,71) & 0,236 &
+0,105 & 0,88 & 0,01 \\
+Ordinal auxiliar, 4 clásicas & 0,67 (0,56-0,76) & 0,72 (0,65-0,80) &
+0,322 & 0,099 & 0,89 & 0,00 \\
+Ordinal auxiliar, 11 & 0,71 (0,61-0,78) & 0,69 (0,61-0,75) & 0,332 &
+0,099 & 0,84 & 0,00 \\
+AUTO & 0,71 (0,61-0,80) & 0,68 (0,61-0,74) & 0,306 & 0,102 & 1,57 &
+0,00 \\
+\end{longtable}
+
+Los modelos de R (referencia, combinado y solo ecografía) no tienen
+protocolo B porque su \texttt{mtry} y su umbral no se eligieron de forma
+anidada.
+
+\textbf{Protocolo A (comparación con lo publicado).} Con la semilla
+original, el RF clásico obtiene un AUC de 0,751 (0,679-0,824) y, en el
+punto de Youden elegido sobre los mismos datos, una sensibilidad de 0,84
+(0,71-0,92), una especificidad de 0,58 (0,53-0,63), un VPP de 0,22 y un
+VPN de 0,96 (publicados: 0,75, 0,84 y 0,60). Con las particiones
+comunes, el AUC es idéntico (0,751), pero el punto de Youden se desplaza
+a una sensibilidad de 0,76 y una especificidad de 0,66. Que el mismo
+modelo con el mismo AUC dé puntos de corte tan distintos según el
+reparto de particiones pone de manifiesto la inestabilidad de la
+sensibilidad y la especificidad elegidas por Youden con 50 eventos. El
+modelo combinado con la semilla original obtiene un AUC de 0,756
+(0,691-0,820), y el de solo ecografía, 0,587 (0,511-0,663).
+
+\begin{figure}
+\centering
+\includegraphics{analisis/results/figS1_delta_auc.png}
+\caption{Diferencia de AUC de cada modelo frente al
+RF clásico publicado (IC 95\% bootstrap de pacientes) y valor p del test
+de DeLong pareado.}
+\end{figure}
+
+\hypertarget{especificidad-a-sensibilidad-fija}{%
+\subsection{Especificidad a sensibilidad
+fija}\label{especificidad-a-sensibilidad-fija}}
+
+\textbf{Tabla S4.} Especificidad de cada modelo con el umbral que capta
+el 84\% y el 90\% de los eventos (probabilidades promediadas; IC 95\%
+bootstrap). Diferencia frente al RF clásico de referencia.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Esp. a sens. 0,84 (IC 95\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dif. (IC 95\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Esp. a sens. 0,90 (IC 95\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dif. (IC 95\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Referencia: RF clásico} & 0,58 (0,30-0,68) & --- & 0,37
+(0,00-0,61) & --- \\
+RF combinado & 0,49 (0,42-0,70) & −0,09 (−0,13 a +0,22) & 0,47
+(0,29-0,61) & +0,10 (−0,12 a +0,35) \\
+RF solo ecografía & 0,36 (0,00-0,45) & −0,22 (−0,41 a +0,08) & 0,30
+(0,00-0,40) & −0,07 (−0,57 a +0,24) \\
+RF clásico, mtry anidado & 0,48 (0,33-0,63) & −0,10 (−0,18 a +0,11) &
+0,37 (0,00-0,54) & 0,00 (−0,19 a +0,16) \\
+Logística, 4 clásicas & 0,53 (0,29-0,67) & −0,05 (−0,26 a +0,21) & 0,33
+(0,17-0,59) & −0,04 (−0,27 a +0,27) \\
+Elastic-net, 11 & 0,57 (0,48-0,71) & −0,01 (−0,12 a +0,34) & 0,53
+(0,34-0,66) & +0,16 (−0,10 a +0,51) \\
+Elastic-net con splines & 0,53 (0,37-0,66) & −0,05 (−0,23 a +0,25) &
+0,41 (0,31-0,61) & +0,04 (−0,21 a +0,40) \\
+Random forest, 11 & 0,53 (0,41-0,63) & −0,05 (−0,18 a +0,23) & 0,44
+(0,38-0,57) & +0,06 (−0,17 a +0,42) \\
+Gradient boosting, 11 & 0,48 (0,36-0,65) & −0,10 (−0,20 a +0,22) & 0,45
+(0,30-0,59) & +0,08 (−0,20 a +0,35) \\
+Ordinal auxiliar, 4 clásicas & 0,58 (0,25-0,68) & 0,00 (−0,30 a +0,24) &
+0,30 (0,15-0,62) & −0,08 (−0,31 a +0,27) \\
+Ordinal auxiliar, 11 & 0,60 (0,43-0,73) & +0,02 (−0,18 a +0,32) & 0,47
+(0,32-0,64) & +0,09 (−0,19 a +0,47) \\
+AUTO & 0,57 (0,44-0,65) & −0,01 (−0,17 a +0,27) & 0,47 (0,36-0,60) &
++0,10 (−0,14 a +0,46) \\
+\end{longtable}
+
+A la sensibilidad publicada, ningún modelo mejora la especificidad de la
+referencia. A una sensibilidad de 0,90, los modelos con los 11
+predictores tienden a una especificidad algo mayor, pero todos los
+intervalos incluyen el cero y son muy amplios, ya que, con 50 eventos,
+captar el 90\% depende de solo 5 pacientes.
+
+Las curvas ROC con bandas de confianza de \textbf{todos} los modelos
+frente a la referencia forman la Figura 1 del texto principal.
+
+La calibración por quintiles de \textbf{todos} los modelos, con los
+intervalos de confianza de cada quintil, es la Figura 3 del texto
+principal.
+
+\hypertarget{curva-de-aprendizaje-1}{%
+\subsection{Curva de aprendizaje}\label{curva-de-aprendizaje-1}}
+
+\textbf{Tabla S5.} AUC (media y desviación típica de 50 repeticiones)
+según el tamaño de la muestra de entrenamiento.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pacientes de entrenamiento (eventos)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+75 (9)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+120 (15)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+165 (21)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+210 (26)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+255 (32)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+300 (37,5)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Logística, 4 clásicas & 0,708 ± 0,032 & 0,737 ± 0,021 & 0,745 ± 0,016 &
+0,751 ± 0,016 & 0,754 ± 0,009 & 0,756 ± 0,010 \\
+Logística ridge, 11 (C = 0,1) & 0,736 ± 0,027 & 0,750 ± 0,022 & 0,760 ±
+0,019 & 0,761 ± 0,020 & 0,765 ± 0,014 & 0,766 ± 0,014 \\
+Ordinal auxiliar, 11 (α = 30) & 0,725 ± 0,029 & 0,741 ± 0,024 & 0,752 ±
+0,021 & 0,758 ± 0,018 & 0,762 ± 0,012 & 0,765 ± 0,012 \\
+\end{longtable}
+
+La ganancia de AUC se concentra en los primeros 120-165 pacientes y es
+de solo 0,005 entre 210 y 300. Una extrapolación razonable de la curva
+no lleva por encima de 0,77-0,78 con estos predictores.
+
+\begin{figure}
+\centering
+\includegraphics{analisis/results/figS2_curva_aprendizaje.png}
+\caption{Curva de aprendizaje (media ± desviación
+típica de 50 repeticiones).}
+\end{figure}
+
+\hypertarget{potencia-para-detectar-una-mejora}{%
+\subsection{Potencia para detectar una
+mejora}\label{potencia-para-detectar-una-mejora}}
+
+El error estándar de ΔAUC en el bootstrap fue de alrededor de 0,035.
+Para detectar una mejora real de 0,03 con una potencia del 80\% y un
+error alfa de 0,05 bilateral, haría falta un error estándar de 0,03/2,8
+≈ 0,011, es decir, unas (0,035/0,011)² ≈ 10 veces más pacientes: del
+orden de 4.000 pacientes y 500 eventos con la misma prevalencia. Se
+trata de una aproximación que asume que el error estándar disminuye con
+la raíz cuadrada del tamaño muestral y que la correlación entre modelos
+se mantiene.
+
+\hypertarget{estudios-de-la-literatura-figura-4}{%
+\subsection{Estudios de la literatura (Figura
+4)}\label{estudios-de-la-literatura-figura-4}}
+
+\textbf{En lenguaje clínico.} La figura 4 del texto principal compara
+nuestro AUC con el publicado por otros estudios. La tabla S6 recoge,
+para cada fila de la figura, de dónde sale el número (con su DOI) y lo
+que hay que saber para interpretarlo, sobre todo si el AUC se estimó en
+pacientes distintos de los que sirvieron para construir el modelo.
+
+\textbf{Tabla S6.} Estudios y modelos de la Figura 4, en el mismo orden.
+Validación: CV, validación cruzada; Test, conjunto de test interno
+separado; Aparente, en la misma muestra de desarrollo; Meta, estimación
+agrupada de un metaanálisis. * Intervalo no dado por los autores,
+aproximado con el método de Hanley y McNeil a partir de los eventos del
+conjunto de test. En los metaanálisis, n es el total de pacientes y
+entre paréntesis el número de estudios. Las observaciones salen de la
+lectura del artículo completo (Martínez-García 2021, Wang B 2023, Demir
+Şenoğlu 2025, Sun 2026, Fu 2026, Jin 2026 y los dos metaanálisis) o, en
+el resto, de su resumen. Las abreviaturas son las del pie de la Figura
+4. Los mismos datos, en formato de tabla, están en
+\texttt{results/figura\_articulo\_literatura\_datos.csv} del material
+suplementario S1.
+
+\input{suplementario/S2/tabla_S6}
+
+De los trabajos con ecografía hallados en la búsqueda, 2 no se
+incluyeron en la figura porque no daban un AUC comparable: Yuan 2024
+(doi: 10.1186/s12871-024-02543-4; 1.120 pacientes y 50 eventos), que
+solo da el AUC de cada predictor aislado (ninguno supera 0,75), y un
+resumen de congreso de Wang B (Br J Anaesth 2026) sin número de
+pacientes ni intervalo de confianza, sobre la misma cohorte que Wang B
+2022.
+
+\hypertarget{decisiones-de-anuxe1lisis-y-su-justificaciuxf3n}{%
+\section{Decisiones de análisis y su
+justificación}\label{decisiones-de-anuxe1lisis-y-su-justificaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decisión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alternativa descartada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Motivo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mantener 100 × 4 particiones y el AUC con probabilidades promediadas &
+Otro esquema (p.~ej. 10 particiones) & Comparar de igual a igual con lo
+publicado. \\
+Particiones comunes para todos los modelos & Particiones propias de cada
+software & Comparaciones pareadas, con mucha menos varianza. \\
+Validación anidada & Elegir hiperparámetros y umbral con todas las
+particiones & Evitar el optimismo por selección {[}8{]}. \\
+AUTO & Informar solo del mejor modelo & Evitar el sesgo del ganador al
+probar varios algoritmos. \\
+11 predictores primarios & Incluir variables derivadas & Las derivadas
+son combinaciones de las primarias. \\
+Penalización en los modelos con 11 predictores & Logística sin penalizar
+& 4,5 eventos por predictor {[}5{]}. \\
+Sin remuestreo de clases & SMOTE o ponderación & El AUC no lo necesita y
+el remuestreo deteriora la calibración. \\
+Umbral de Youden en el bucle interno & Umbral sobre los datos de
+evaluación & Evitar sensibilidad y especificidad optimistas. \\
+Bootstrap de pacientes y DeLong & Solo el \% de repeticiones ganadas &
+El \% de repeticiones no refleja la incertidumbre muestral. \\
+Sin ajuste por multiplicidad & Bonferroni u otro & Análisis
+exploratorio; ninguna mejora significativa sin ajuste. \\
+\end{longtable}
+
+\hypertarget{limitaciones-de-la-implementaciuxf3n}{%
+\section{Limitaciones de la
+implementación}\label{limitaciones-de-la-implementaciuxf3n}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Elección de la referencia.} La referencia es el RF publicado
+  reproducido con \texttt{caret}, cuyo \texttt{mtry} se eligió sin
+  anidar. Es la comparación justa con lo publicado, pero favorece
+  ligeramente a la referencia, ya que el mismo modelo con \texttt{mtry}
+  anidado pierde 0,033 de AUC. Por tanto, las diferencias de los modelos
+  nuevos frente a un RF evaluado con el mismo rigor serían algo mayores
+  (por ejemplo, elastic-net vs.~RF clásico anidado: 0,786 vs.~0,718),
+  aunque seguirían sin cambiar la conclusión práctica.
+\item
+  \textbf{Rejillas de hiperparámetros.} El elastic-net y el modelo
+  ordinal eligieron casi siempre la penalización más fuerte disponible.
+  Ampliar la rejilla podría mejorar su calibración, aunque es poco
+  probable que cambie el AUC.
+\item
+  \textbf{Dos lenguajes.} La referencia se ajustó en R y los modelos
+  nuevos en Python. Las implementaciones de random forest no son
+  idénticas (500 vs.~300 árboles, distinta codificación de factores), si
+  bien las particiones sí lo son.
+\item
+  \textbf{Mismos datos que el estudio original.} El reanálisis no es una
+  validación externa: todos los modelos se desarrollan y evalúan sobre
+  la misma cohorte, aunque siempre con pacientes no vistos en cada
+  partición.
+\item
+  \textbf{IC de DeLong con probabilidades promediadas.} Las
+  probabilidades promediadas proceden de modelos entrenados con
+  subconjuntos solapados de la misma muestra, y el IC de DeLong las
+  trata como si procedieran de un único modelo. Es la misma aproximación
+  que la del estudio original y la habitual en la práctica.
+\end{itemize}
+
+\hypertarget{reproducciuxf3n}{%
+\section{Reproducción}\label{reproducciuxf3n}}
+
+\hypertarget{entorno}{%
+\subsection{Entorno}\label{entorno}}
+
+\begin{itemize}
+\tightlist
+\item
+  Python 3.13 con scikit-learn 1.9.1, statsmodels 0.15.0, scipy 1.18.1,
+  numpy 2.5.3, pandas 3.0.5, joblib 1.6.0 y matplotlib 3.11.2.
+\item
+  R 4.3.3 con caret 6.0-94 y randomForest 4.7-1.1.
+\end{itemize}
+
+\hypertarget{orden-de-ejecuciuxf3n}{%
+\subsection{Orden de ejecución}\label{orden-de-ejecuciuxf3n}}
+
+Desde la carpeta \texttt{code/}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Paso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instrucción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué hace
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tiempo aprox.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \texttt{python3\ 00\_folds.py} & Genera las 100 × 4 particiones
+comunes (\texttt{folds.csv}) & Segundos \\
+2 & \texttt{Rscript\ 01\_replicate\_caret.R} & Réplica del RF de
+\texttt{caret} con la semilla original y con las particiones comunes & 8
+min \\
+3 & \texttt{python3\ 02\_nested\_models.py} & Validación anidada de
+todos los candidatos y de AUTO (se puede reanudar por bloques de 10
+repeticiones) & 40 min con 4 núcleos \\
+4 & \texttt{python3\ 04\_ordinal\_models.py} & Modelos ordinales
+auxiliares & 2 min \\
+5 & \texttt{python3\ 03\_evaluate.py} & Tabla de resultados y
+probabilidades promediadas & 1 min \\
+6 & \texttt{python3\ 05\_figures.py} & Curvas ROC y de calibración &
+Segundos \\
+7 & \texttt{python3\ 06\_learning\_curve.py} & Curva de aprendizaje & 2
+min \\
+8 & \texttt{python3\ 07\_matched\_operating\_point.py} & Especificidad a
+sensibilidad fija & 1 min \\
+9 & \texttt{python3\ 08\_roc\_bands.py} & Bandas de confianza de las
+curvas ROC & 1 min \\
+10 & \texttt{python3\ 09\_figuras\_apendice.py} & Figuras S1 y S2 de
+este apéndice & Segundos \\
+11 & \texttt{python3\ 10\_figura\_forest\_tabla.py} & Figura 2 del
+artículo (tabla y forest plot; PDF, EPS y TIFF) & Segundos \\
+12 & \texttt{python3\ 11\_figura\_roc\_bandas.py} & Figura 1 del
+artículo (bandas ROC de todos los modelos; PDF, EPS y TIFF) & 1 min \\
+13 & \texttt{python3\ 12\_figura\_calibracion.py} & Figura 3 del
+artículo (calibración de todos los modelos; PDF, EPS y TIFF) &
+Segundos \\
+14 & \texttt{python3\ 13\_figura\_literatura.py} & Figura 4 del artículo
+(AUC publicadas en la literatura; los datos y DOI de cada estudio están
+en el script y se exportan a CSV) & Segundos \\
+\end{longtable}
+
+Todas las semillas aleatorias están fijadas en el código, por lo que la
+ejecución reproduce exactamente los resultados de este documento.
+
+\hypertarget{cuxf3digo-uxedntegro}{%
+\section{Código íntegro}\label{cuxf3digo-uxedntegro}}
+
+A continuación se reproduce el código completo, en el orden de
+ejecución.
+
+\subsection{\texttt{00\_folds.py}}
+\codigo{analisis/code/00_folds.py}
+
+\subsection{\texttt{01\_replicate\_caret.R}}
+\codigo{analisis/code/01_replicate_caret.R}
+
+\subsection{\texttt{02\_nested\_models.py}}
+\codigo{analisis/code/02_nested_models.py}
+
+\subsection{\texttt{04\_ordinal\_models.py}}
+\codigo{analisis/code/04_ordinal_models.py}
+
+\subsection{\texttt{03\_evaluate.py}}
+\codigo{analisis/code/03_evaluate.py}
+
+\subsection{\texttt{05\_figures.py}}
+\codigo{analisis/code/05_figures.py}
+
+\subsection{\texttt{06\_learning\_curve.py}}
+\codigo{analisis/code/06_learning_curve.py}
+
+\subsection{\texttt{07\_matched\_operating\_point.py}}
+\codigo{analisis/code/07_matched_operating_point.py}
+
+\subsection{\texttt{08\_roc\_bands.py}}
+\codigo{analisis/code/08_roc_bands.py}
+
+\subsection{\texttt{09\_figuras\_apendice.py}}
+\codigo{analisis/code/09_figuras_apendice.py}
+
+\subsection{\texttt{10\_figura\_forest\_tabla.py}}
+\codigo{analisis/code/10_figura_forest_tabla.py}
+
+\subsection{\texttt{11\_figura\_roc\_bandas.py}}
+\codigo{analisis/code/11_figura_roc_bandas.py}
+
+\subsection{\texttt{12\_figura\_calibracion.py}}
+\codigo{analisis/code/12_figura_calibracion.py}
+
+\subsection{\texttt{13\_figura\_literatura.py}}
+\codigo{analisis/code/13_figura_literatura.py}
+
+\end{document}

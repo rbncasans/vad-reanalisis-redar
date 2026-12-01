@@ -2,9 +2,10 @@
 %% Plantilla: Elsevier CAS (cas-sc, una columna), adaptada en estilo-redar.sty.
 %% Compilar con pdfLaTeX + BibTeX (lo que usa Overleaf por defecto).
 
-%% Para la versión anonimizada (revisión doble ciego), añadir «doubleblind»
-%% a las opciones de la clase. Oculta autores, filiaciones y contribuciones,
-%% pero no las menciones al centro o al grupo en el texto: esas hay que quitarlas a mano.
+%% Versión anónima (revisión doble ciego): compilar main_anonimo.tex, que usa este
+%% mismo archivo. Oculta autores, filiaciones, centro y declaraciones que identifican.
+%% En el texto, \anonimizar{texto normal}{texto anónimo} elige la frase de cada versión.
+\ifdefined\versionanonima \PassOptionsToClass{doubleblind}{cas-sc} \fi
 \documentclass[a4paper,fleqn]{cas-sc}
 
 \usepackage[numbers,super,sort&compress]{natbib}
@@ -51,6 +52,8 @@
     addressline={Avda. de los Reyes Católicos 2}, postcode={28040}, city={Madrid}, country={España}}
 
 \cortext[1]{Autor para correspondencia.}
+
+\ifanonimo \hypersetup{pdfauthor={}} \fi
 
 %% --- Resumen, puntos destacados y palabras clave ------------------------------
 \input{secciones/resumen}

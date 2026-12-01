@@ -11,11 +11,14 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 | Ruta | Contenido |
 | --- | --- |
 | `main.tex` | Documento principal: título, autores, resumen, puntos destacados y orden de los apartados |
+| `main_anonimo.tex` | Versión anónima para la revisión doble ciego; usa el mismo contenido que `main.tex` |
+| `S2_metodos_y_codigo.tex` | Material suplementario S2 (ver [`suplementario/`](suplementario/README.md)) |
 | `estilo-redar.sty` | Ajustes sobre la plantilla Elsevier CAS (`cas-sc`): castellano, Roboto, citas en superíndice, interlineado 1,5, números de línea |
 | `secciones/` | Un archivo por apartado (`introduccion`, `metodos`, `resultados`, `discusion`, `declaraciones`) y el resumen |
 | `flotantes/` | Tabla 1 y figuras 1-4 con sus pies |
 | `figuras/` | Figuras en PDF vectorial (los TIFF y EPS para el envío están en la carpeta del proyecto) y resumen gráfico |
 | `bibliografia.bib` | Las 30 referencias, con clave `autoraño` (p. ej., `\cite{madrid2024}`) |
+| `suplementario/` | S1 (LEEME y script para empaquetarlo) y piezas del S2 |
 | `analisis/` | Código del reanálisis, del apéndice S2, de las figuras y del resumen gráfico, y resultados agregados |
 | `CITATION.cff`, `.zenodo.json` | Cómo citar el repositorio; metadatos para Zenodo |
 
@@ -24,7 +27,7 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 En Overleaf: compilador **pdfLaTeX** (el de por defecto) y documento principal `main.tex`. En local: `latexmk -pdf main.tex`. La clase `cas-sc` y el estilo `vancouver` vienen en TeX Live (y en Overleaf).
 
 - **Citas:** `\cite{clave}` justo detrás del signo de puntuación o del autor (`Wang et al.\cite{wang2023} obtienen`). Salen en superíndice, ordenadas y agrupadas (18-20).
-- **Versión anonimizada:** añadir `doubleblind` a las opciones de `\documentclass`. Oculta autores y filiaciones, pero las menciones al centro o al grupo en el texto hay que quitarlas a mano.
+- **Versión anónima:** compilar `main_anonimo.tex` (en Overleaf, *Menu → Main document*). Oculta autores, filiaciones, centro, código del CEIm y las declaraciones que identifican (van en la primera página). Para una frase que cambie entre versiones: `\anonimizar{texto normal}{texto anónimo}`.
 - **Formato:** la guía de REDAR pide el envío en Word. Este LaTeX sirve para escribir y revisar; el paquete en Word se genera aparte.
 
 ## Reproducir el análisis

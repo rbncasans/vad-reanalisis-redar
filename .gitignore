@@ -35,3 +35,6 @@ __pycache__/
 *.lot
 *.spl
 main.pdf
+/main_anonimo.pdf
+/S2_metodos_y_codigo.pdf
+*.xdv

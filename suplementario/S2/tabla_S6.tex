@@ -1,0 +1,49 @@
+% Tabla S6. Generada a partir de analisis/results/figura_articulo_literatura_datos.csv (tabla_S6.py).
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.121\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.084\linewidth}>{\raggedright\arraybackslash}p{0.074\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.079\linewidth}>{\raggedright\arraybackslash}p{0.102\linewidth}>{\raggedright\arraybackslash}p{0.219\linewidth}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Diseño} & \textbf{n / eventos (\%)} & \textbf{Resultado} & \textbf{Ecografía} & \textbf{Modelo} & \textbf{Validación} & \textbf{AUC (IC 95\%)} & \textbf{Observaciones} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Estudio} & \textbf{Diseño} & \textbf{n / eventos (\%)} & \textbf{Resultado} & \textbf{Ecografía} & \textbf{Modelo} & \textbf{Validación} & \textbf{AUC (IC 95\%)} & \textbf{Observaciones} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{9}{@{}l}{\textbf{Madrid-Vázquez 2024 (modelos publicados)}} \\[2pt]
+Madrid-Vázquez 2024\newline {\color{gray}\tiny doi: 10.1016/j.redar.2023.12.002} & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & — & RF clásico & CV & 0,751 (0,679-0,824) & Réplica exacta con el código y la semilla originales (protocolo A). El artículo eligió el umbral de Youden con los mismos datos y no evaluó la calibración \\
+Madrid-Vázquez 2024\newline {\color{gray}\tiny doi: 10.1016/j.redar.2023.12.002} & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & Cuerdas (A, B, C) & RF clínico + eco & CV & 0,756 (0,691-0,820) & El artículo publicó 0,59 para este modelo por un error en el código (la fórmula omitía las variables clínicas); 0,756 es su AUC con la fórmula corregida \\
+Madrid-Vázquez 2024\newline {\color{gray}\tiny doi: 10.1016/j.redar.2023.12.002} & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & Cuerdas (A, B, C) & RF solo eco & CV & 0,587 (0,511-0,663) & Es el AUC que el artículo atribuyó al modelo combinado \\
+\multicolumn{9}{@{}l}{\textbf{Este estudio (re-análisis con validación cruzada anidada)}} \\[2pt]
+Este estudio & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & Cuerdas (A, B, C) & Elastic net, 11 var. & CV & 0,786 (0,728-0,845) & Validación cruzada anidada. $\Delta$AUC frente al RF clásico +0,035; p 0,32 \\
+Este estudio & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & Cuerdas (A, B, C) & Ordinal ridge, 11 var. & CV & 0,783 (0,722-0,843) & Validación cruzada anidada. $\Delta$AUC +0,031; p 0,38. Modelo añadido tras diseñar AUTO \\
+Este estudio & Prosp. & 400 / 50 (12,5) & CL $\geq$ III & Cuerdas (A, B, C) & AUTO & CV & 0,776 (0,715-0,837) & Elige algoritmo e hiperparámetros dentro de la validación. $\Delta$AUC +0,024; p 0,45 \\
+\multicolumn{9}{@{}l}{\textbf{Aprendizaje automático con ecografía}} \\[2pt]
+Wang B 2023\newline {\color{gray}\tiny doi: 10.58888/2957-3912-2023-03-03} & Secund. & 3958 / 270 (6,8) & CL $\geq$ III & ATM, lengua & RF & CV & 0,903 (0,895-0,911) & Análisis secundario de una cohorte de 2014-2018 ya publicada; CV 5 × 5 repetida; sin modelo sin ecografía para comparar; sin calibración \\
+Demir Şenoğlu 2025\newline {\color{gray}\tiny doi: 10.1186/s12871-025-03370-x} & Prosp. & 329 / 62 (18,8) & Intub. difícil & Hioides-tráquea, lengua & SVM & Test & 0,85 (0,71-0,99)~* & Partición 80/20, unos 12 eventos en test; SVM, RF y logística con AUC 0,83-0,85 (p 0,95); sin IC ni calibración \\
+Sun 2026 (preprint)\newline {\color{gray}\tiny doi: 10.21203/rs.3.rs-11402308/v1} & Prosp. & 1000 / 127 (12,7) & VAD compuesta & Epiglotis, lengua, DHM & GAM & Test & 0,802 (0,693-0,911)~* & Sin revisión por pares. Resultado dominado por la ventilación con mascarilla difícil (62 eventos); 24 eventos en test; logística 0,771 y RF 0,777 \\
+Fu 2026\newline {\color{gray}\tiny doi: 10.1371/journal.pone.0342339} & n.~c. & 903 / 189 (20,9) & CL $\geq$ III & Imagen, 4 planos & CNN & Test & 0,86 (0,79-0,91) & Amplió la muestra tras un análisis intermedio con AUC $<$ 0,75; test temporal de 151 pacientes; sin modelo solo clínico para comparar \\
+Jin 2026\newline {\color{gray}\tiny doi: 10.1186/s12871-026-03948-z} & Prosp. & 1474 / 95 (6,4) & CL $\geq$ III vídeo & Imagen hioides, lengua & CNN + LightGBM & Test & 0,804 (0,710-0,890) & Solo videolaringoscopia; la DTM sola da AUC 0,74; partición aleatoria 6:2:2 \\
+\multicolumn{9}{@{}l}{\textbf{Regresión con ecografía, sin aprendizaje automático}} \\[2pt]
+Wang B 2022\newline {\color{gray}\tiny doi: 10.1186/s12871-022-01567-y} & Prosp. & 2254 / 142 (6,3) & CL $\geq$ III & ATM, lengua & Nomograma & Aparente & 0,933 (0,912-0,954) & AUC en la misma muestra con la que se construyó el nomograma \\
+Xu 2022\newline {\color{gray}\tiny doi: 10.1186/s12871-022-01840-0} & Caso-cohorte & 1000 / 51 (5,1) & CL $\geq$ III & DHM, lengua, ATM & Logística & Aparente & 0,84 (0,82-0,87) & Diseño caso-cohorte; AUC en la misma muestra de desarrollo \\
+Xia 2023\newline {\color{gray}\tiny doi: 10.21037/qims-23-95} & Casos-contr. & 456 / n.~c. & CL $\geq$ III vídeo & Raíz lingual & Nomograma & Test & 0,956 (0,915-0,997) & Casos y controles (posible sesgo de espectro); la patología de la vía aérea es uno de los predictores \\
+De Luis-Cabezón 2024\newline {\color{gray}\tiny doi: 10.3389/fmed.2024.1334595} & Prosp. & 102 / 12 (11,8) & CL $\geq$ III & Tirohioidea, tiroides & Puntuación & Aparente & 0,84 (0,74-0,95) & 12 eventos; AUC en la misma muestra de desarrollo \\
+Martínez-García 2021\newline {\color{gray}\tiny doi: 10.1007/s10877-020-00467-1} & Prosp. & 50 / 16 (32) & CL $\geq$ III & Piel-epiglotis & Una medida & Aparente & 0,79 (0,66-0,92) & 16 eventos en 50 pacientes; Mallampati solo, AUC 0,78 \\
+Martínez-García 2021\newline {\color{gray}\tiny doi: 10.1007/s10877-020-00467-1} & Prosp. & 50 / 16 (32) & CL $\geq$ III & Piel-glotis & Una medida & Aparente & 0,47 (0,31-0,64) & Misma muestra; medida al nivel de la glotis, la más cercana a las nuestras \\
+\multicolumn{9}{@{}l}{\textbf{Sin ecografía}} \\[2pt]
+Kim 2021\newline {\color{gray}\tiny doi: 10.1186/s12871-021-01343-4} & n.~c. & 1677 / n.~c. & CL $\geq$ III & — & RF & Test & 0,79 (0,72-0,86) & AUPRC 0,32 \\
+Srivilaithon 2025\newline {\color{gray}\tiny doi: 10.1186/s12873-025-01185-0} & Retrosp. & 4370 / n.~c. & CL $\geq$ III (urg.) & — & RF & Test & 0,82 (0,78-0,85) & Urgencias; logística 0,76 en el mismo conjunto de test \\
+Jin 2023\newline {\color{gray}\tiny doi: 10.3389/fmed.2023.1197536} & Casos-contr. & 8375 / 699 (8,3) & CL $\geq$ III vídeo & — & Nomograma & Test & 0,829 (0,800-0,857) & Casos y controles anidado; videolaringoscopia \\
+Yamanaka 2022\newline {\color{gray}\tiny doi: 10.2196/28366} & Prosp. & 10741 / 543 (5,1) & VAD (urg.) & — & Ensemble & Test & 0,74 (0,69-0,79)~* & Urgencias; la escala LEMON da 0,62 en la misma muestra \\
+\multicolumn{9}{@{}l}{\textbf{Metaanálisis}} \\[2pt]
+Abosamak 2025\newline {\color{gray}\tiny doi: 10.1016/j.accpm.2025.101589} & Mixto & 47.044 / n.~c. (13 est.) & VAD (varias) & Mixta & RF agrupado & Meta & 0,76 (0,67-0,85) & 13 estudios con y sin ecografía y definiciones distintas; protocolo no registrado; no incluye Madrid-Vázquez 2024 \\
+Abosamak 2025\newline {\color{gray}\tiny doi: 10.1016/j.accpm.2025.101589} & Mixto & 47.044 / n.~c. (13 est.) & VAD (varias) & Mixta & RL agrupada & Meta & 0,77 (0,69-0,86) & 13 estudios con y sin ecografía y definiciones distintas; protocolo no registrado; no incluye Madrid-Vázquez 2024 \\
+Soni 2025\newline {\color{gray}\tiny doi: 10.1111/anae.16751} & Observ. & 854 / n.~c. (4 est.) & Lar. difícil & Piel-cuerdas & Una medida & Meta & 0,87 (0,78-0,89) & Solo 4 estudios, pequeños; Komatsu 2007 y Martínez-García 2021 no encuentran utilidad a medidas a este nivel \\
+Soni 2025\newline {\color{gray}\tiny doi: 10.1111/anae.16751} & Observ. & 2820 / n.~c. (14 est.) & Lar. difícil & Piel-epiglotis & Una medida & Meta & 0,81 (0,69-0,87) & 14 estudios observacionales \\
+\end{longtable}
+\end{landscape}
