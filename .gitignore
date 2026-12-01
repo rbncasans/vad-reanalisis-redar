@@ -1,0 +1,37 @@
+# --- Datos de pacientes: NUNCA en el repositorio ---
+ecoaerea.csv
+ecoaerea.ods
+*.ods
+*.xlsx
+*.sav
+*.rds
+*.RData
+# predicciones por paciente (se generan al ejecutar el código)
+analisis/results/oof_*.csv
+analisis/results/pred_promediadas.csv
+analisis/results/parts/
+Material_suplementario_S1*.zip
+
+# --- Salidas que se regeneran ---
+analisis/apendice/_completo.*
+analisis/apendice/Material_suplementario_S2_metodos_y_codigo.pdf
+analisis/results/log_*.txt
+__pycache__/
+*.pyc
+.Rhistory
+
+# --- LaTeX (Overleaf compila por su cuenta) ---
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.abs
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.spl
+main.pdf
