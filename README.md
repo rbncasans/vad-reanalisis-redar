@@ -11,11 +11,11 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 | Ruta | Contenido |
 | --- | --- |
 | `main.tex` | Documento principal: título, autores, resumen, puntos destacados y orden de los apartados |
-| `main_anonimo.tex` | Versión anónima para la revisión doble ciego; usa el mismo contenido que `main.tex` |
+| `main_anonimo.tex` | Versión anónima para la revisión doble ciego: archivo aparte, sin autores ni filiaciones, con el mismo título, texto, figuras y bibliografía |
 | `S2_metodos_y_codigo.tex` | Material suplementario S2 (ver [`suplementario/`](suplementario/README.md)) |
 | `cas-sc.cls`, `cas-common.sty` | Plantilla Elsevier CAS v2.3, copiada aquí para que Overleaf compile con la misma versión que en local |
 | `estilo-redar.sty` | Ajustes sobre la plantilla Elsevier CAS (`cas-sc`): castellano, Roboto, citas en superíndice, interlineado 1,5, números de línea |
-| `secciones/` | Un archivo por apartado (`introduccion`, `metodos`, `resultados`, `discusion`, `declaraciones`) y el resumen |
+| `secciones/` | Un archivo por apartado (`introduccion`, `metodos`, `resultados`, `discusion`, `declaraciones`), el título, el resumen y los puntos destacados (comunes a las dos versiones) |
 | `flotantes/` | Tabla 1 y figuras 1-4 con sus pies |
 | `figuras/` | Figuras en PDF vectorial (los TIFF y EPS para el envío están en la carpeta del proyecto) y resumen gráfico |
 | `bibliografia.bib` | Las 30 referencias, con clave `autoraño` (p. ej., `\cite{madrid2024}`) |
@@ -28,7 +28,7 @@ Manuscrito en LaTeX y código del original *«Aprendizaje automático y ecograf�
 En Overleaf: compilador **pdfLaTeX** (el de por defecto) y documento principal `main.tex`. En local: `latexmk -pdf main.tex`. La clase `cas-sc` va en el repositorio (v2.3); el estilo `vancouver` viene en TeX Live (y en Overleaf).
 
 - **Citas:** `\cite{clave}` justo detrás del signo de puntuación o del autor (`Wang et al.\cite{wang2023} obtienen`). Salen en superíndice, ordenadas y agrupadas (18-20).
-- **Versión anónima:** compilar `main_anonimo.tex` (en Overleaf, *Menu → Main document*). Oculta autores, filiaciones, centro, código del CEIm y las declaraciones que identifican (van en la primera página). Para una frase que cambie entre versiones: `\anonimizar{texto normal}{texto anónimo}`.
+- **Versión anónima:** en Overleaf, *Menu → Main document → `main_anonimo.tex`* y *Recompile*; para volver, *Main document → `main.tex`*. Es un archivo aparte que no contiene autores, filiaciones, correo ni contribuciones; además oculta el centro, el código del CEIm y las declaraciones que identifican (van en la primera página). Los autores se editan solo en `main.tex`; el resto, en `secciones/` y `flotantes/`, vale para las dos. Para una frase que cambie entre versiones: `\anonimizar{texto normal}{texto anónimo}`.
 - **Formato:** la guía de REDAR pide el envío en Word. Este LaTeX sirve para escribir y revisar; el paquete en Word se genera aparte.
 
 ## Reproducir el análisis
