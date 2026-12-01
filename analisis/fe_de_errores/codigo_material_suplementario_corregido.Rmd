@@ -1,0 +1,398 @@
+---
+title: "EstadisticaLucas"
+author: "Rubén Casans, Lucas MAdrid"
+date: "1/1/2022"
+
+output: html_document
+---
+
+Carga de librerias necesarias para el proceso
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(dplyr)
+library(rafalib)
+library(survival)
+library(survminer)
+library(gridExtra)
+library(epiDisplay)
+library(jtools)
+library(sjPlot)
+library(sjmisc)
+library(sjlabelled)
+library(tab)
+library(readODS)
+library(kableExtra)
+library(RColorBrewer)
+library(ggpubr)
+```
+
+Resumen de datos
+
+```{r warning = FALSE}
+set.seed(100)
+tabla<-read_ods(path="D:/Investigación/lucas/ecoaerea.ods")
+tabla$Sexo<-as.factor(tabla$Sexo)
+tabla$SAOS<-as.factor(tabla$SAOS)
+tabla$MallampatiFactor<-as.factor(tabla$MallampatiFactor)
+tabla$Mallampati_3_o_Mayor<-as.factor(tabla$Mallampati_3_o_Mayor)
+tabla$DTM6CM<-as.factor(tabla$DTM6CM)
+tabla$Mordida<-as.factor(tabla$Mordida)
+tabla$Cormack_3_o_Mayor<-as.factor(tabla$Cormack_3_o_Mayor)
+tabla$Cormack<-as.factor(tabla$Cormack)
+tabla$ECO_a<-tabla$ECO_a_mm
+tabla$ECO_b<-tabla$ECO_b_mm
+tabla$ECO_c<-tabla$ECO_c_mm
+tabla$ECO_media_bc<-tabla$ECO_media_bc_mm
+tabla$ECO_a_b_b<-tabla$ECO_a_b_b_mm
+tabla$ECO_area<-tabla$ECO_area_mm
+tabla$Area_BMI<-tabla$Area_BMI_mm
+summary(tabla)
+```
+
+Univariante
+
+
+```{r echo = FALSE,  warning = FALSE, fig.cap="Tabla 1: Demográfica de Protocolo"} 
+a<-tabmulti(Edad + Sexo + BMI + SAOS + MallampatiFactor + Mallampati_3_o_Mayor + DTM6CM + Circunferencia + ECO_a + ECO_media_bc + ECO_a_b_b + ECO_area + Area_BMI + Mordida ~ Cormack_3_o_Mayor, 
+         data = tabla,
+         ymeasures= c("median", "freq", "median", "freq", "freq", "freq" , "freq", "median", "median", "median" , "median" , "median" , "median" ,"freq"),
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+a
+tabmedians(Edad ~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(BMI ~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(Circunferencia ~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(ECO_a ~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(ECO_media_bc ~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(ECO_a_b_b~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(ECO_area~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+tabmedians(Area_BMI~ Cormack_3_o_Mayor, 
+         data = tabla,
+        parenth ="q1q3",
+         columns=c("overall", "xgroups", "p"),
+         n.headings=TRUE)
+```
+
+
+*¡¡El Mallampati y tus mediciones son significativas!!* Esto inicialmente pinta muy bien para el trabajo definitivo, pero al hacer el multivariante y calcular las Odds Ratio de cada factor en el Cormack....
+
+```{r warning=FALSE}
+set_theme(base = theme_light())
+regresionlogistica1<-glm(formula = Cormack_3_o_Mayor ~ 
+                           Edad +
+                           BMI +
+                           Mallampati_3_o_Mayor +
+                           DTM6CM +
+                           Circunferencia +
+                           ECO_a +
+                           ECO_media_bc +
+                           Mordida,
+                        data=tabla,
+                        family=binomial)
+b<-tabglm(regresionlogistica1)
+b
+```
+
+```{r warning=FALSE}
+set_theme(base = theme_light())
+regresionlogistica2<-glm(formula = Cormack_3_o_Mayor ~ 
+                           Edad +
+                           BMI +
+                           Mallampati_3_o_Mayor +
+                           DTM6CM +
+                           Circunferencia +
+                           ECO_a_b_b +
+                           Mordida,
+                        data=tabla,
+                        family=binomial)
+c<-tabglm(regresionlogistica2)
+c
+```
+```{r warning=FALSE}
+set_theme(base = theme_light())
+regresionlogistica3<-glm(formula = Cormack_3_o_Mayor ~ 
+                           Edad +
+                           BMI +
+                           Mallampati_3_o_Mayor +
+                           DTM6CM +
+                           Circunferencia +
+                           ECO_area +
+                           Mordida,
+                        data=tabla,
+                        family=binomial)
+d<-tabglm(regresionlogistica3)
+```
+
+```{r warning=FALSE}
+set_theme(base = theme_light())
+regresionlogistica4<-glm(formula = Cormack_3_o_Mayor ~ 
+                           Edad +
+                           Mallampati_3_o_Mayor +
+                           DTM6CM +
+                           Circunferencia +
+                           Area_BMI +
+                           Mordida,
+                        data=tabla,
+                        family=binomial)
+e<-tabglm(regresionlogistica4)
+e
+```
+
+
+```{r}
+fig4a<-plot_model(regresionlogistica1, type="eff", term="Edad")
+fig4b<-plot_model(regresionlogistica1, type="eff", term="BMI")
+fig4c<-plot_model(regresionlogistica1, type="eff", term="Mallampati_3_o_Mayor")
+fig4d<-plot_model(regresionlogistica1, type="eff", term="DTM6CM")
+fig4e<-plot_model(regresionlogistica1, type="eff", term="Circunferencia")
+fig4f<-plot_model(regresionlogistica1, type="eff", term="ECO_a")
+fig4g<-plot_model(regresionlogistica1, type="eff", term="ECO_media_bc")
+fig4h<-plot_model(regresionlogistica1, type="eff", term="Mordida")
+
+Figure4<-ggarrange(fig4a, fig4b, fig4c, fig4d, fig4e, fig4f, fig4g, fig4h, ncol=2, nrow=4, labels="AUTO")
+Figure4
+```
+
+```{r}
+fig4a<-plot_model(regresionlogistica2, type="eff", term="Edad")
+fig4b<-plot_model(regresionlogistica2, type="eff", term="BMI")
+fig4c<-plot_model(regresionlogistica2, type="eff", term="Mallampati_3_o_Mayor")
+fig4d<-plot_model(regresionlogistica2, type="eff", term="DTM6CM")
+fig4e<-plot_model(regresionlogistica2, type="eff", term="Circunferencia")
+fig4f<-plot_model(regresionlogistica2, type="eff", term="ECO_a_b_b")
+fig4h<-plot_model(regresionlogistica2, type="eff", term="Mordida")
+
+Figure5<-ggarrange(fig4a, fig4b, fig4c, fig4d, fig4e, fig4f, fig4h, ncol=2, nrow=4, labels="AUTO")
+Figure5
+```
+
+```{r}
+fig4a<-plot_model(regresionlogistica3, type="eff", term="Edad")
+fig4b<-plot_model(regresionlogistica3, type="eff", term="BMI")
+fig4c<-plot_model(regresionlogistica3, type="eff", term="Mallampati_3_o_Mayor")
+fig4d<-plot_model(regresionlogistica3, type="eff", term="DTM6CM")
+fig4e<-plot_model(regresionlogistica3, type="eff", term="Circunferencia")
+fig4f<-plot_model(regresionlogistica3, type="eff", term="ECO_area")
+fig4h<-plot_model(regresionlogistica3, type="eff", term="Mordida")
+
+Figure6<-ggarrange(fig4a, fig4b, fig4c, fig4d, fig4e, fig4f, fig4h, ncol=2, nrow=4, labels="AUTO")
+Figure6
+```
+
+```{r}
+fig4a<-plot_model(regresionlogistica4, type="eff", term="Edad")
+fig4c<-plot_model(regresionlogistica4, type="eff", term="Mallampati_3_o_Mayor")
+fig4d<-plot_model(regresionlogistica4, type="eff", term="DTM6CM")
+fig4e<-plot_model(regresionlogistica4, type="eff", term="Circunferencia")
+fig4f<-plot_model(regresionlogistica4, type="eff", term="Area_BMI")
+fig4h<-plot_model(regresionlogistica4, type="eff", term="Mordida")
+
+Figure7<-ggarrange(fig4a, fig4c, fig4d, fig4e, fig4f, fig4h, ncol=2, nrow=3, labels="AUTO")
+Figure7
+```
+
+**Diseño de aprendizaje automático**
+
+```{r}
+library(caret)
+library(MLeval)
+# Set seed for reproducibility
+set.seed(100)
+
+# Set up the resampling, here repeated CV
+
+ctrl <- trainControl(method = "repeatedcv", number = 4, repeats = 100,  summaryFunction=twoClassSummary, 
+                     classProbs = T,
+                     savePredictions = T)
+
+model3 <- train(form = Cormack_3_o_Mayor ~ MallampatiFactor, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model3$results
+model4 <- train(form = Cormack_3_o_Mayor ~ Mallampati_3_o_Mayor, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model4$results
+model1 <- train(form = Cormack_3_o_Mayor ~ Edad, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl =  ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model1$results
+model2 <- train(form = Cormack_3_o_Mayor ~ BMI, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model2$results
+model5 <- train(form = Cormack_3_o_Mayor ~ DTM6CM, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model5$results
+model6 <- train(form = Cormack_3_o_Mayor ~ Circunferencia, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model6$results
+model7 <- train(form = Cormack_3_o_Mayor ~ Mordida, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl =  ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model7$results
+```
+Curvas ROC  modelos
+```{r}
+library(ggplot2)
+
+res1<-evalm(list(model1, model2, model6),
+           gnames=c("Edad", "IMC",  "Circunferencia cuello"),
+           cols = c("grey25", "grey50", "grey75"),
+           title = "Características del paciente")
+
+res2<-evalm(list(model3, model4, model5, model7),
+           gnames=c("Mallampati (Clase)", "Mallampati ≥ III", "D. Tiromentoniana > 6 cm",  "Mordida (Clase)"),
+           cols = c("grey20","grey40","grey60","grey80"),
+           title = "Tests clásicos exploración vía aérea")
+res1$optres
+res2$optres
+```
+
+
+Models Ecograficos
+```{r}
+model1a <- train(form = Cormack_3_o_Mayor ~ ECO_a, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model1a$results
+model2a <- train(form = Cormack_3_o_Mayor ~ ECO_media_bc, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model2a$results
+model3a <- train(form = Cormack_3_o_Mayor ~ ECO_a_b_b, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl =  ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model3a$results
+model4a <- train(form = Cormack_3_o_Mayor ~ ECO_area, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model4a$results
+model5a <- train(form = Cormack_3_o_Mayor ~ Area_BMI, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+model5a$results
+res3<-evalm(list(model1a, model2a, model3a, model4a),
+           gnames=c("Distancia A", "Media distancia B-C", "Distancia A+B+C", "Area"),
+           cols = c("grey20","grey40","grey60","grey80"),
+           title = "Mediciones ecográficas")
+
+res3$optres
+```
+```{r}
+
+modelA <- train(form = Cormack_3_o_Mayor ~ MallampatiFactor + DTM6CM + Mordida + Edad, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+modelB<- train(form = Cormack_3_o_Mayor ~ ECO_a_b_b, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+res<-evalm(list(modelA, modelB),
+           gnames=c("Clásico", "Distancia A+B+C"))
+# Corregido (fe de errores): el modelo combinado incluye las variables del modelo clásico + la suma A + B + C
+modelC<- train(form = Cormack_3_o_Mayor ~ ECO_a_b_b + MallampatiFactor + DTM6CM + Mordida + Edad, 
+              metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+res4<-evalm(list(modelA, modelB, modelC),
+           gnames=c("Modelo Clásico", "Distancia A+B+C", "Modelo Combinado"),
+           cols = c("grey25", "grey50", "grey75"),
+           title = "Modelos combinados exploración - ecografía")
+
+res4$optres
+
+Figure3<-ggarrange(res1$roc, res2$roc, res3$roc, res4$roc,
+          labels = c("A", "B", "C", "D"),
+          ncol = 2, nrow = 2)
+Figure3
+```
+
+```{r}
+modelX <- train(form = Cormack_3_o_Mayor ~ MallampatiFactor + BMI, 
+                    metric = "ROC",
+                        data=tabla, 
+                 trControl = ctrl,
+                 preProc=c("center", "scale"),
+                    method = "rf")
+resX<-evalm(modelX,
+           gnames="ModeloX",
+           cols = "grey50",
+           title = "Modelos combinados exploración - ecografía")
+
+```

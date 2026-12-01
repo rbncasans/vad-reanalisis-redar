@@ -1,0 +1,40 @@
+%% Resultados
+%% Generado desde el Doc del original (1-dic-2026). Desde aquí se edita en LaTeX.
+
+\section{Resultados}
+
+\subsection{Pacientes}
+
+Se incluyeron un total de 400 pacientes. El 12,5\% (50 de 400) presentaron una laringoscopia difícil: 48 con grado III y 2 con grado IV. Otros 114 pacientes presentaron un grado II, y 236, un grado I. El resumen de los predictores según la variable de resultado puede verse en la tabla~\ref{tab:pacientes}. No hubo datos ausentes.
+
+\input{flotantes/tabla1}
+
+\subsection{Reproducción del modelo publicado}
+
+Con el código y la semilla originales, el random forest clásico alcanzó un AUC-ROC de 0,751 [0,679-0,824], con una sensibilidad de 0,84 y una especificidad de 0,58 (publicados: 0,75, 0,84 y 0,60, respectivamente). Con las particiones comunes, el AUC-ROC no varió (0,751 [0,678-0,825]), pero el punto de Youden se desplazó a una sensibilidad de 0,76 y una especificidad de 0,66. Al elegir mtry de forma anidada, el AUC-ROC descendió a 0,718 [0,645-0,791] ($\Delta$AUC \textminus{}0,033, IC 95\% \textminus{}0,068 a 0,000; p = 0,07).
+
+El modelo combinado (modelo clásico más la suma de las distancias ecográficas A + B + C) alcanzó un AUC-ROC de 0,756 [0,691-0,820], igual que el clásico. El valor de 0,59 publicado para este modelo coincide con el de la ecografía sola (0,587 [0,511-0,663]), ya que en el código original la fórmula del modelo combinado omitía las variables clínicas. Hemos comunicado este error a la revista mediante una fe de errores.
+
+\subsection{Discriminación}
+
+Las curvas ROC de todos los modelos frente a la referencia pueden verse en la figura~\ref{fig:roc}, y el resumen de sus resultados, en la figura~\ref{fig:resultados}. Los AUC-ROC de los modelos que incluían variables de la exploración física oscilaron entre 0,718 y 0,786, y ninguno superó de forma significativa al de referencia. Los 3 mejores fueron el elastic-net con los 11 predictores (AUC-ROC 0,786 [0,728-0,845]; $\Delta$AUC +0,035, IC 95\% \textminus{}0,032 a +0,104; p = 0,32), el modelo ordinal auxiliar con los 11 predictores (0,783 [0,722-0,843]; $\Delta$AUC +0,031, IC 95\% \textminus{}0,038 a +0,102; p = 0,38) y el procedimiento AUTO (0,776 [0,715-0,837]; $\Delta$AUC +0,024, IC 95\% \textminus{}0,039 a +0,087; p = 0,45). AUTO eligió el elastic-net en 332 de las 400 particiones, el elastic-net con splines en 52 y otros algoritmos en 16.
+
+La regresión logística con las 4 variables clásicas alcanzó un AUC-ROC de 0,759 [0,685-0,832] (p = 0,78), y el modelo ordinal con esas mismas variables, 0,757. La adición de splines al elastic-net no mejoró la discriminación (0,772). Tampoco la mejoraron los modelos de árboles con los 11 predictores: 0,733 para el random forest y 0,740 para el gradient boosting. La ecografía sola fue inferior a la referencia ($\Delta$AUC \textminus{}0,164, IC 95\% \textminus{}0,272 a \textminus{}0,061; p = 0,002).
+
+El elastic-net presentó un AUC-ROC mayor que la referencia en el 99\% de las repeticiones, una consistencia que refleja la variabilidad entre particiones y no la incertidumbre debida al tamaño muestral, que es la que recogen los intervalos de confianza.
+
+\subsection{Punto de corte}
+
+Con el umbral elegido en el bucle interno, la sensibilidad y la especificidad fueron de 0,71 y 0,68 para AUTO, de 0,73 y 0,68 para el elastic-net, de 0,71 y 0,69 para el modelo ordinal auxiliar y de 0,63 y 0,75 para la regresión logística clásica (fig.~\ref{fig:resultados}). El random forest clásico reimplementado alcanzó 0,66 y 0,63, respectivamente. Los VPP oscilaron entre 0,20 y 0,27, y los VPN, entre 0,93 y 0,95.
+
+A la sensibilidad publicada de 0,84, la especificidad de los modelos con variables de la exploración física osciló entre 0,48 y 0,60, frente a 0,58 de la referencia (diferencias de \textminus{}0,10 a +0,02, todas con intervalos de confianza que incluían el cero). A una sensibilidad de 0,90, los modelos con 11 predictores tendieron a una especificidad algo mayor (elastic-net 0,53 vs. 0,37; diferencia +0,16, IC 95\% \textminus{}0,10 a +0,51), si bien todos los intervalos incluyeron el cero (tabla S4 del material suplementario S2).
+
+\subsection{Calibración}
+
+El random forest de referencia mostró una pendiente de calibración de 0,33 y una calibración en conjunto de 1,37, es decir, probabilidades demasiado extremas e infraestimación global del riesgo (fig.~\ref{fig:calibracion}). La regresión logística clásica (pendiente 0,86), el modelo ordinal auxiliar con 11 predictores (0,84), el elastic-net con splines (0,93), el random forest con 11 predictores (1,10) y el gradient boosting (0,88) presentaron una buena calibración. Los 3 primeros obtuvieron un índice de Brier de 0,099, frente a 0,107 de la referencia. El elastic-net (2,05) y AUTO (1,57) dieron predicciones demasiado moderadas: en 374 de las 400 particiones, el elastic-net eligió la penalización más fuerte de las exploradas.
+
+\input{flotantes/figura3}
+
+\subsection{Curva de aprendizaje}
+
+El AUC-ROC aumentó sobre todo con los primeros 120-165 pacientes de entrenamiento. Al pasar de 210 a 300 pacientes, aumentó solo 0,005 (de 0,761 a 0,766 con regresión ridge con los 11 predictores, y de 0,751 a 0,756 con la logística clásica), y la curva se aplanó en torno a 0,77 (figura S2 del material suplementario S2). El error estándar de la diferencia de AUC-ROC fue de alrededor de 0,035, por lo que detectar una mejora real de 0,03 con una potencia del 80\% habría requerido unas 10 veces más pacientes, es decir, del orden de 4.000 pacientes y 500 eventos.

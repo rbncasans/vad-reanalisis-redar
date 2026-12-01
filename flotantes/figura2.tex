@@ -1,0 +1,7 @@
+% Figura 2. El pie es el de figuras_articulo/Figura2_pie.txt.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/Figura2_resultados_forest.pdf}
+\caption[Resultados y diferencia de AUC]{Discriminación, clasificación y calibración de los modelos, y diferencia de AUC frente al random forest clásico publicado. AUC: área bajo la curva ROC de la probabilidad promediada por paciente en 100 repeticiones de validación cruzada de 4 particiones, comunes a todos los modelos (IC 95\% de DeLong). Sens./Esp.: sensibilidad y especificidad con el umbral elegido en el bucle interno de la validación anidada (media de 100 repeticiones). * Umbral de Youden elegido sobre los mismos datos, como en el estudio original (estimación optimista). Pendiente de calibración: ideal 1; < 1, predicciones demasiado extremas; > 1, demasiado moderadas. $\Delta$AUC: IC 95\% por bootstrap de pacientes (2.000 réplicas); p: test de DeLong pareado. Modelo clásico: edad, Mallampati, distancia tiromentoniana > 6 cm y test de la mordida.}
+\label{fig:resultados}
+\end{figure}

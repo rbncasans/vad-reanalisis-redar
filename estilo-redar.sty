@@ -1,0 +1,129 @@
+%% estilo-redar.sty
+%% Ajustes sobre la clase cas-sc de Elsevier para el original de REDAR:
+%% castellano, Roboto, citas numéricas en superíndice, interlineado 1,5,
+%% números de línea y textos de la clase traducidos.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo-redar}[2026/12/01 Ajustes REDAR para cas-sc]
+
+% --- Idioma y letra ---------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+\RequirePackage[sfdefault]{roboto}  % Roboto en todo el documento
+\renewcommand{\rmdefault}{\sfdefault}  % también en títulos y apartados (la clase usa \rmfamily)
+\RequirePackage{textcomp}
+\RequirePackage{newunicodechar}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{−}{\textminus}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% --- Citas: numéricas en superíndice (Vancouver/AMA), ordenadas y comprimidas
+% natbib ya la carga la clase; aquí solo se fija el estilo de las citas.
+\setcitestyle{super,comma}  % superíndice sin corchetes; ordenar y comprimir va en main.tex
+\bibliographystyle{vancouver}
+\addto\captionsspanish{\renewcommand{\refname}{Bibliografía}}
+
+% --- Formato del texto (la guía de REDAR no fija letra ni interlineado) -----
+% Interlineado 1,5 y números de línea: \cuerpodeltexto, justo después de \maketitle
+\newcommand{\cuerpodeltexto}{\renewcommand{\baselinestretch}{1.5}\normalsize\linenumbers}
+\setlength{\parskip}{0.5\baselineskip}
+\setcounter{secnumdepth}{0}        % apartados sin numerar
+\RequirePackage[right]{lineno}     % números de línea para la revisión
+\RequirePackage{ragged2e}
+\RequirePackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\AtBeginDocument{\RaggedRight}    % sin justificar ni partir palabras (guía de REDAR)
+\RequirePackage{xpatch}
+
+% --- Textos de la clase en castellano ---------------------------------------
+\ExplSyntaxOn
+% «y» en vez de «and» entre los dos últimos autores
+\cs_set_eq:NN \__redar_seq_use:Nnnn \seq_use:Nnnn
+\cs_set:Npn \seq_use:Nnnn #1#2#3#4
+  { \__redar_seq_use:Nnnn #1 {#2} {#3} { \str_if_eq:nnTF {#4} {~and~} {~y~} {#4} } }
+\cs_generate_variant:Nn \seq_use:Nnnn { c }
+% comas con espacio en la lista de autores de la página de puntos destacados
+\RenewDocumentEnvironment { PrelimsAbstract } { O{} }
+  {\parindent=0pt
+   { \fontsize{14pt}{16pt}\selectfont #1 }\par
+   \vskip12pt
+   { \fontsize{12pt}{14pt}\bfseries\selectfont\casprelimstitle } \par
+   \vskip6pt
+   \ifnum\theblind>0\relax
+     \vspace*{\the\baselineskip}
+   \else
+     \seq_use:Nnnn \g_stm_prelimsau_seq { ~y~ } { ,~ } { ~y~ }
+   \fi
+   \vskip12pt
+   \par
+  }
+  {}
+% sin la línea «ORCID(s):» vacía cuando no se dan ORCID
+\RenewDocumentCommand \printorcid { }
+{
+  \seq_if_empty:NF \g_stm_orcid_seq
+  {
+    \group_begin:
+      \tex_let:D \thefootnote \relax \footnotetext
+      { \raggedright ORCID:~ \seq_use:Nn \g_stm_orcid_seq { ;~ } }
+    \group_end:
+  }
+}
+\tex_gdef:D \abstractname { R\,E\,S\,U\,M\,E\,N }
+\RenewDocumentEnvironment { keywords } { O{ Palabras~clave } }
+   {
+     \tex_global:D \tex_setbox:D \g_stm_key_box = \vtop \bgroup
+     \hsize=.25 \textwidth
+     \cs_set:Npn \sep { \par }
+     \parindent \z@
+     I\,N\,F\,O\,R\,M\,A\,C\,I\,Ó\,N \par \skip_vertical:n { -3pt }
+     \rule{.25 \textwidth}{.2pt}\par\footnotesize
+     \noindent \textit { #1 }:  \par
+   }
+   { \egroup }
+\RenewDocumentCommand \printcredits { }
+{
+  \seq_if_empty:NF \g_stm_credits_seq
+  {
+    \section*{Contribución~de~los~autores}
+    \ifnum\theblind>0\relax
+        \vspace*{10mm}
+    \else
+        \seq_use:Nn \g_stm_credits_seq { .~ }.
+    \fi
+  }
+}
+\cs_set:Npn \__first_footerline:
+{
+  \group_begin:
+  \small
+  \sffamily
+  \ifnum\theblind>0\relax
+  \else
+    \__short_authors: :~
+  \fi
+  { \itshape Rev~Esp~Anestesiol~Reanim~(enviado) }
+  \group_end:
+}
+\cs_set:Npn \__first_foot:
+{
+  \parbox[t]{\textwidth}
+  {
+     \rule{\textwidth}{.2pt}\\
+     \__first_footerline: \hfill Página~ \thepage {} ~de~ \lastpage }
+}
+\cs_set:Npn \__cas_foot:
+{
+  \parbox[t]{\textwidth}
+  {
+   \rule{\textwidth}{.2pt}\\
+   \sffamily\small
+   \__first_footerline:
+   \hfill Página~\thepage {}~de~ \lastpage
+  }
+}
+\ExplSyntaxOff
+\pagestyle{cas}  % vuelve a aplicar el pie traducido
+
+\endinput
