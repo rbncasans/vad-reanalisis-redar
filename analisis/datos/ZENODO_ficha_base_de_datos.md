@@ -15,7 +15,7 @@ Depósito aparte del código, con **acceso restringido**: Zenodo publica la fich
 | Keywords | vía aérea difícil; laringoscopia; Cormack-Lehane; ecografía de la vía aérea; exploración física; predicción |
 | Related works | *Is described by* 10.1016/j.redar.2023.12.002 (artículo original de 2024) · *Is supplement to* [DOI del nuevo original, cuando exista] · *Is referenced by* [DOI del código en Zenodo] |
 | Access | Restricted. Condiciones: ver abajo |
-| License | CC BY-NC 4.0 (propuesta; la decide el equipo) |
+| License | Creative Commons Attribution Non Commercial 4.0 International (CC BY-NC 4.0) |
 | Funding | Ninguna |
 
 \* Falta su nombre completo: en el artículo de 2024 solo constan las iniciales. Al ser los datos del estudio original, propongo que figuren sus 6 autores en el orden del artículo de 2024; si preferís otro criterio, cambiadlo.
@@ -33,5 +33,6 @@ El acceso se concede a investigadores para fines de investigación sin ánimo de
 ## Antes de publicar
 
 - [ ] Confirmar con el CEIm que la publicación con acceso restringido está cubierta (la modificación no sustancial del 1 de diciembre de 2026 declara la base de S1).
-- [ ] Decidir la licencia y el orden de autores.
+- [x] Licencia: CC BY-NC 4.0 (decidida el 1 de diciembre de 2026).
+- [ ] Decidir el orden de autores.
 - [ ] Revisar que la base no tenga fechas, números de historia ni texto libre (la versión actual no los tiene).

@@ -36,3 +36,9 @@ Requisitos: Python ≥ 3.10 (pandas, numpy, scikit-learn, scipy, statsmodels, jo
 3. El apéndice S2 se construye con `python3 analisis/apendice/build_pdf.py` (pandoc y Playwright para Node).
 
 `analisis/fe_de_errores/` contiene el código del artículo de 2024 con la fórmula del modelo combinado corregida.
+
+## Licencias
+
+- **Código** (`analisis/`, `estilo-redar.sty`): MIT, ver [`LICENSE`](LICENSE).
+- **Base de datos** (Zenodo, acceso restringido): CC BY-NC 4.0.
+- **Texto del manuscrito y figuras:** no se licencian aquí; los derechos se rigen por el acuerdo de publicación con la revista.

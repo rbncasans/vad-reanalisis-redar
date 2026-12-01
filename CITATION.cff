@@ -26,7 +26,7 @@ keywords:
   - "aprendizaje automático"
   - "validación cruzada anidada"
   - "calibración"
-license: MIT  # PENDIENTE de confirmar por los autores
+license: MIT
 references:
   - type: article
     title: "Modelos de aprendizaje automático basados en ecografía y exploración física para la evaluación de la vía aérea"
