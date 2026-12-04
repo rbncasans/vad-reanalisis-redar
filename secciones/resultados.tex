@@ -19,6 +19,9 @@ El modelo combinado (modelo clásico más la suma de las distancias ecográficas
 
 Las curvas ROC de todos los modelos frente a la referencia pueden verse en la figura~\ref{fig:roc}, y el resumen de sus resultados, en la figura~\ref{fig:resultados}. Los AUC-ROC de los modelos que incluían variables de la exploración física oscilaron entre 0,718 y 0,786, y ninguno superó de forma significativa al de referencia. Los 3 mejores fueron el elastic-net con los 11 predictores (AUC-ROC 0,786 [0,728-0,845]; $\Delta$AUC +0,035, IC 95\% \textminus{}0,032 a +0,104; p = 0,32), el modelo ordinal auxiliar con los 11 predictores (0,783 [0,722-0,843]; $\Delta$AUC +0,031, IC 95\% \textminus{}0,038 a +0,102; p = 0,38) y el procedimiento AUTO (0,776 [0,715-0,837]; $\Delta$AUC +0,024, IC 95\% \textminus{}0,039 a +0,087; p = 0,45). AUTO eligió el elastic-net en 332 de las 400 particiones, el elastic-net con splines en 52 y otros algoritmos en 16.
 
+\input{flotantes/figura1}
+\input{flotantes/figura2}
+
 La regresión logística con las 4 variables clásicas alcanzó un AUC-ROC de 0,759 [0,685-0,832] (p = 0,78), y el modelo ordinal con esas mismas variables, 0,757. La adición de splines al elastic-net no mejoró la discriminación (0,772). Tampoco la mejoraron los modelos de árboles con los 11 predictores: 0,733 para el random forest y 0,740 para el gradient boosting. La ecografía sola fue inferior a la referencia ($\Delta$AUC \textminus{}0,164, IC 95\% \textminus{}0,272 a \textminus{}0,061; p = 0,002).
 
 El elastic-net presentó un AUC-ROC mayor que la referencia en el 99\% de las repeticiones, una consistencia que refleja la variabilidad entre particiones y no la incertidumbre debida al tamaño muestral, que es la que recogen los intervalos de confianza.
@@ -37,4 +40,6 @@ El random forest de referencia mostró una pendiente de calibración de 0,33 y u
 
 \subsection{Curva de aprendizaje}
 
-El AUC-ROC aumentó sobre todo con los primeros 120-165 pacientes de entrenamiento. Al pasar de 210 a 300 pacientes, aumentó solo 0,005 (de 0,761 a 0,766 con regresión ridge con los 11 predictores, y de 0,751 a 0,756 con la logística clásica), y la curva se aplanó en torno a 0,77 (figura S2 del material suplementario S2). El error estándar de la diferencia de AUC-ROC fue de alrededor de 0,035, por lo que detectar una mejora real de 0,03 con una potencia del 80\% habría requerido unas 10 veces más pacientes, es decir, del orden de 4.000 pacientes y 500 eventos.
+En los 3 modelos de regresión, el AUC-ROC aumentó sobre todo con los primeros 120-165 pacientes de entrenamiento. Al pasar de 210 a 300 pacientes, aumentó solo entre 0,005 y 0,007, y las curvas se aplanaron en torno a 0,77 (fig.~\ref{fig:aprendizaje}A). El random forest de referencia mostró la curva más baja con todos los tamaños y siguió subiendo hasta el final (de 0,726 a 0,740 entre 210 y 300 pacientes). Con 300 pacientes, la logística clásica lo superó en 39 de las 50 repeticiones, y la regresión ridge, en 45 (fig.~\ref{fig:aprendizaje}B).
+
+\input{flotantes/figura4}

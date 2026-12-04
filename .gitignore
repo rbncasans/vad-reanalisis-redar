@@ -38,3 +38,7 @@ main.pdf
 /main_anonimo.pdf
 /S2_metodos_y_codigo.pdf
 *.xdv
+
+# curva de aprendizaje: predicciones por paciente del RF e índices de las submuestras (los regenera 06_learning_curve.py)
+analisis/results/curva_aprendizaje_rf_oof.csv
+analisis/results/curva_aprendizaje_submuestras.csv
