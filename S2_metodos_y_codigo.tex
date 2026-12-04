@@ -818,7 +818,12 @@ repeticiones, en cada partición se tomó una submuestra estratificada del
 en la partición de evaluación \textbf{completa}. Para aislar el efecto
 del tamaño se usaron hiperparámetros fijos, sin bucle interno: logística
 con las 4 variables clásicas, logística ridge con los 11 predictores (C
-= 0,1) y modelo ordinal auxiliar con los 11 predictores (α = 30). Se da
+= 0,1), modelo ordinal auxiliar con los 11 predictores (α = 30) y el
+random forest clásico publicado, ajustado en R con \texttt{caret} y
+\texttt{randomForest} como el modelo original, con mtry fijo = 2 (el
+valor elegido en el modelo publicado). Todos se ajustaron sobre las
+mismas submuestras, de modo que las diferencias entre modelos son
+pareadas. Se da
 la media y la desviación típica de las 50 repeticiones del AUC de cada
 repetición (calculado con las 400 predicciones fuera de partición de esa
 repetición).
@@ -1086,6 +1091,8 @@ Pacientes de entrenamiento (eventos)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+RF clásico publicado (mtry = 2) & 0,695 ± 0,024 & 0,704 ± 0,023 & 0,720 ±
+0,024 & 0,726 ± 0,024 & 0,731 ± 0,020 & 0,740 ± 0,019 \\
 Logística, 4 clásicas & 0,708 ± 0,032 & 0,737 ± 0,021 & 0,745 ± 0,016 &
 0,751 ± 0,016 & 0,754 ± 0,009 & 0,756 ± 0,010 \\
 Logística ridge, 11 (C = 0,1) & 0,736 ± 0,027 & 0,750 ± 0,022 & 0,760 ±
@@ -1094,16 +1101,16 @@ Ordinal auxiliar, 11 (α = 30) & 0,725 ± 0,029 & 0,741 ± 0,024 & 0,752 ±
 0,021 & 0,758 ± 0,018 & 0,762 ± 0,012 & 0,765 ± 0,012 \\
 \end{longtable}
 
-La ganancia de AUC se concentra en los primeros 120-165 pacientes y es
-de solo 0,005 entre 210 y 300. Una extrapolación razonable de la curva
-no lleva por encima de 0,77-0,78 con estos predictores.
+En los 3 modelos de regresión, la ganancia de AUC se concentra en los
+primeros 120-165 pacientes y es de solo 0,005-0,007 entre 210 y 300. Una
+extrapolación razonable de sus curvas no lleva por encima de 0,77-0,78
+con estos predictores. El random forest clásico es la curva más baja con
+todos los tamaños y sigue subiendo al final (0,014 entre 210 y 300), si
+bien la distancia con la logística clásica se reduce poco a poco (de
++0,025 a +0,016 entre 210 y 300 pacientes).
 
-\begin{figure}
-\centering
-\includegraphics{analisis/results/figS2_curva_aprendizaje.png}
-\caption{Curva de aprendizaje (media ± desviación
-típica de 50 repeticiones).}
-\end{figure}
+La curva de aprendizaje, con la diferencia pareada de cada modelo frente
+al random forest clásico, es la Figura 4 del texto principal.
 
 \hypertarget{potencia-para-detectar-una-mejora}{%
 \subsection{Potencia para detectar una
@@ -1122,13 +1129,13 @@ se mantiene.
 \subsection{Estudios de la literatura (Figura
 4)}\label{estudios-de-la-literatura-figura-4}}
 
-\textbf{En lenguaje clínico.} La figura 4 del texto principal compara
+\textbf{En lenguaje clínico.} La figura 5 del texto principal compara
 nuestro AUC con el publicado por otros estudios. La tabla S6 recoge,
 para cada fila de la figura, de dónde sale el número (con su DOI) y lo
 que hay que saber para interpretarlo, sobre todo si el AUC se estimó en
 pacientes distintos de los que sirvieron para construir el modelo.
 
-\textbf{Tabla S6.} Estudios y modelos de la Figura 4, en el mismo orden.
+\textbf{Tabla S6.} Estudios y modelos de la Figura 5, en el mismo orden.
 Validación: CV, validación cruzada; Test, conjunto de test interno
 separado; Aparente, en la misma muestra de desarrollo; Meta, estimación
 agrupada de un metaanálisis. * Intervalo no dado por los autores,
@@ -1286,13 +1293,15 @@ auxiliares & 2 min \\
 probabilidades promediadas & 1 min \\
 6 & \texttt{python3\ 05\_figures.py} & Curvas ROC y de calibración &
 Segundos \\
-7 & \texttt{python3\ 06\_learning\_curve.py} & Curva de aprendizaje & 2
-min \\
+7 & \texttt{python3\ 06\_learning\_curve.py} & Curva de aprendizaje
+(llama a \texttt{06b\_learning\_curve\_rf.R} para el random forest
+clásico, por lo que necesita R con \texttt{caret} y
+\texttt{randomForest}) & Unos minutos \\
 8 & \texttt{python3\ 07\_matched\_operating\_point.py} & Especificidad a
 sensibilidad fija & 1 min \\
 9 & \texttt{python3\ 08\_roc\_bands.py} & Bandas de confianza de las
 curvas ROC & 1 min \\
-10 & \texttt{python3\ 09\_figuras\_apendice.py} & Figuras S1 y S2 de
+10 & \texttt{python3\ 09\_figuras\_apendice.py} & Figura S1 de
 este apéndice & Segundos \\
 11 & \texttt{python3\ 10\_figura\_forest\_tabla.py} & Figura 2 del
 artículo (tabla y forest plot; PDF, EPS y TIFF) & Segundos \\
@@ -1301,9 +1310,11 @@ artículo (bandas ROC de todos los modelos; PDF, EPS y TIFF) & 1 min \\
 13 & \texttt{python3\ 12\_figura\_calibracion.py} & Figura 3 del
 artículo (calibración de todos los modelos; PDF, EPS y TIFF) &
 Segundos \\
-14 & \texttt{python3\ 13\_figura\_literatura.py} & Figura 4 del artículo
+14 & \texttt{python3\ 13\_figura\_literatura.py} & Figura 5 del artículo
 (AUC publicadas en la literatura; los datos y DOI de cada estudio están
 en el script y se exportan a CSV) & Segundos \\
+15 & \texttt{python3\ 15\_figura\_curva\_aprendizaje.py} & Figura 4
+del artículo (curva de aprendizaje; PDF, EPS y TIFF) & Segundos \\
 \end{longtable}
 
 Todas las semillas aleatorias están fijadas en el código, por lo que la
@@ -1336,6 +1347,9 @@ ejecución.
 \subsection{\texttt{06\_learning\_curve.py}}
 \codigo{analisis/code/06_learning_curve.py}
 
+\subsection{\texttt{06b\_learning\_curve\_rf.R}}
+\codigo{analisis/code/06b_learning_curve_rf.R}
+
 \subsection{\texttt{07\_matched\_operating\_point.py}}
 \codigo{analisis/code/07_matched_operating_point.py}
 
@@ -1356,5 +1370,8 @@ ejecución.
 
 \subsection{\texttt{13\_figura\_literatura.py}}
 \codigo{analisis/code/13_figura_literatura.py}
+
+\subsection{\texttt{15\_figura\_curva\_aprendizaje.py}}
+\codigo{analisis/code/15_figura_curva_aprendizaje.py}
 
 \end{document}

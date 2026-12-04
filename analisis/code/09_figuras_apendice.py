@@ -41,9 +41,10 @@ ax.grid(axis="x", color=GRID, lw=0.6); fig.tight_layout(); fig.savefig(RES / "fi
 # ---- Figura S2: curva de aprendizaje ----
 c = pd.read_csv(RES / "curva_aprendizaje.csv")
 ETQ = {"LR 4 variables clásicas": "Logística, 4 variables clásicas", "LR ridge todas (C=0,1)": "Logística ridge, 11 predictores (C = 0,1)",
-       "Ridge ordinal todas (α=30)": "Ordinal auxiliar, 11 predictores (α = 30)"}
+       "Ridge ordinal todas (α=30)": "Ordinal auxiliar, 11 predictores (α = 30)",
+       "RF clásico publicado (mtry=2)": "RF clásico publicado (mtry = 2)"}
 fig, ax = plt.subplots(figsize=(6, 3.6), dpi=200)
-for (m, g), col in zip(c.groupby("modelo", sort=False), ["#f47230", "#00b894", "#6a4ce2"]):
+for (m, g), col in zip(c.groupby("modelo", sort=False), ["#f47230", "#00b894", "#6a4ce2", "#257de0"]):
     ax.errorbar(g.n_entreno, g["mean"], yerr=g["std"], fmt="-o", ms=4, lw=2, capsize=3, color=col, label=ETQ.get(m, m))
 ax.set(xlabel="Pacientes de entrenamiento (eventos = 12,5 %)", ylabel="AUC (media ± DE, 50 repeticiones)")
 ax.grid(color=GRID, lw=0.6); ax.legend(frameon=False, fontsize=8)

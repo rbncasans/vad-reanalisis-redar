@@ -10,16 +10,17 @@ Orden de ejecución (desde `code/`):
 4. `python3 04_ordinal_models.py`: modelos con Cormack ordinal como señal de entrenamiento, unos 2 min.
 5. `python3 03_evaluate.py`: tabla de resultados (`results/tabla_resultados.csv`).
 6. `python3 05_figures.py`: curvas ROC y de calibración.
-7. `python3 06_learning_curve.py`: curva de aprendizaje.
+7. `python3 06_learning_curve.py`: curva de aprendizaje (llama a `06b_learning_curve_rf.R` para el random forest clásico; necesita R con caret y randomForest).
 8. `python3 07_matched_operating_point.py`: especificidad a sensibilidad fija.
 9. `python3 08_roc_bands.py`: bandas IC 95 % de las curvas ROC (bootstrap).
 10. `python3 09_figuras_apendice.py`: figuras del apéndice S2.
 11. `python3 10_figura_forest_tabla.py`: Figura 2 del artículo (tabla anidada + forest plot de ΔAUC).
 12. `python3 11_figura_roc_bandas.py`: Figura 1 del artículo (bandas ROC de los 12 modelos).
 13. `python3 12_figura_calibracion.py`: Figura 3 del artículo (calibración de los 12 modelos).
-14. `python3 13_figura_literatura.py`: Figura 4 del artículo (AUC publicadas en la literatura), copia autocontenida de `forestplot/figura3_literatura.py` que escribe en `results/`.
+14. `python3 13_figura_literatura.py`: Figura 5 del artículo (AUC publicadas en la literatura), copia autocontenida de `forestplot/figura3_literatura.py` que escribe en `results/`.
+15. `python3 15_figura_curva_aprendizaje.py`: Figura 4 del artículo (curva de aprendizaje con el random forest clásico).
 
-Las figuras finales del artículo, con sus pies en .txt, están en `figuras_articulo/` (la Figura 4, de la literatura, la genera `code/13_figura_literatura.py`; el original de trabajo está en `forestplot/`).
+Las figuras finales del artículo, con sus pies en .txt, están en `figuras_articulo/` (la Figura 5, de la literatura, la genera `code/13_figura_literatura.py`; el original de trabajo está en `forestplot/`).
 
 El apéndice metodológico (`Material_suplementario_S2_metodos_y_codigo.pdf`) se genera con `python3 apendice/build_pdf.py` (pandoc y Playwright para Node).
 
